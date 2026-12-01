@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redhill — The All-in-One AI Agent Development Platform</title>
+  <meta name="description" content="Redhill helps individuals and businesses build, deploy, and manage AI agents for coding assistance, workflow automation, and productivity — delivered as a cloud-based SaaS subscription.">
+  <meta name="theme-color" content="#08090d">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Redhill — The All-in-One AI Agent Development Platform">
+  <meta property="og:description" content="Build, deploy, and manage AI agents for coding assistance, workflow automation, and productivity enhancement.">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-header>
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="Redhill home">
+      <img src="assets/img/logo.svg" alt="" width="30" height="30">
+      <span>Redhill</span>
+    </a>
+    <div class="nav-menu" id="nav-menu">
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#platform">Platform</a>
+        <a href="#solutions">Solutions</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-ghost btn-sm" href="contact.html?topic=demo">Book a demo</a>
+        <a class="btn btn-primary btn-sm" href="pricing.html">Start free</a>
+      </div>
+    </div>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ Hero ============ -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot"></span>The all-in-one AI agent development platform</span>
+        <h1>Build, deploy, and manage <span class="grad-text">AI agents</span> that get real work done.</h1>
+        <p class="lead">Redhill helps individuals and businesses create AI agents for coding assistance, workflow automation, and everyday productivity — then run them securely in the cloud. No infrastructure to manage, just a simple subscription.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="pricing.html">Start for free
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="contact.html?topic=demo">Book a demo</a>
+        </div>
+        <ul class="hero-points">
+          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Free plan available</li>
+          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>14-day trial on paid plans</li>
+          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Cancel anytime</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" role="img" aria-label="Illustration of the Redhill console: an AI agent reviewing a pull request step by step">
+        <div class="console">
+          <div class="window-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="title">Redhill Console · Run #18342</span>
+            <span class="status running" data-run-status>Running</span>
+          </div>
+          <div class="console-body">
+            <div class="run-meta">
+              <div><span class="k">Agent</span><span class="v">pr-reviewer</span></div>
+              <div><span class="k">Trigger</span><span class="v">pull_request</span></div>
+              <div><span class="k">Model</span><span class="v">auto-route</span></div>
+            </div>
+            <ol class="run-steps" data-run-steps>
+              <li data-state="done">Fetch diff — 12 files changed<span class="meta">1.2s</span></li>
+              <li data-state="done">Run test suite — 214 passed<span class="meta">18.4s</span></li>
+              <li data-state="active">Check style &amp; security rules<span class="meta">3.1s</span></li>
+              <li data-state="pending">Draft 5 inline review comments<span class="meta">6.8s</span></li>
+              <li data-state="pending">Post summary to team chat<span class="meta">0.4s</span></li>
+            </ol>
+          </div>
+        </div>
+        <div class="float-card fc-1">
+          <span class="fc-icon"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v4a3 3 0 0 0 3 3H14"/></svg></span>
+          <div><strong>Invoice triage · done</strong><span>Workflow · 32 documents routed</span></div>
+        </div>
+        <div class="float-card fc-2">
+          <span class="fc-icon alt"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.9 2.1 2.1.9-2.1.9L19 21l-.9-2.1-2.1-.9 2.1-.9z"/></svg></span>
+          <div><strong>Daily brief ready</strong><span>Productivity · sent at 8:00 AM</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Integrations strip ============ -->
+  <section class="strip" aria-label="Integrations">
+    <div class="container"><p>Connect your agents to the tools and data your team already uses</p></div>
+    <div class="marquee">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="chip">Code repositories</span>
+          <span class="chip">CI/CD pipelines</span>
+          <span class="chip">Issue trackers</span>
+          <span class="chip">Team chat</span>
+          <span class="chip">Email &amp; calendar</span>
+          <span class="chip">Docs &amp; wikis</span>
+          <span class="chip">CRM</span>
+          <span class="chip">Helpdesk</span>
+          <span class="chip">Databases</span>
+          <span class="chip">Spreadsheets</span>
+          <span class="chip">Cloud storage</span>
+          <span class="chip">REST &amp; GraphQL APIs</span>
+          <span class="chip">Webhooks</span>
+          <span class="chip">Custom tools via SDK</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span class="chip">Code repositories</span>
+          <span class="chip">CI/CD pipelines</span>
+          <span class="chip">Issue trackers</span>
+          <span class="chip">Team chat</span>
+          <span class="chip">Email &amp; calendar</span>
+          <span class="chip">Docs &amp; wikis</span>
+          <span class="chip">CRM</span>
+          <span class="chip">Helpdesk</span>
+          <span class="chip">Databases</span>
+          <span class="chip">Spreadsheets</span>
+          <span class="chip">Cloud storage</span>
+          <span class="chip">REST &amp; GraphQL APIs</span>
+          <span class="chip">Webhooks</span>
+          <span class="chip">Custom tools via SDK</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Platform ============ -->
+  <section class="section" id="platform">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">The platform</span>
+        <h2>One platform for the entire agent lifecycle</h2>
+        <p>Stop stitching together prompts, scripts, and servers. Redhill gives you everything you need to take an AI agent from first idea to production — and keep it running reliably.</p>
+      </div>
+
+      <div data-tabs class="reveal">
+        <div class="tabs-wrap">
+          <div class="tabs" role="tablist" aria-label="Platform capabilities">
+            <button class="tab" type="button" role="tab" id="tab-build" aria-controls="panel-build" aria-selected="true"><span class="num">01</span>Build</button>
+            <button class="tab" type="button" role="tab" id="tab-deploy" aria-controls="panel-deploy" aria-selected="false" tabindex="-1"><span class="num">02</span>Deploy</button>
+            <button class="tab" type="button" role="tab" id="tab-manage" aria-controls="panel-manage" aria-selected="false" tabindex="-1"><span class="num">03</span>Manage</button>
+          </div>
+        </div>
+
+        <!-- Build -->
+        <div class="panel" role="tabpanel" id="panel-build" aria-labelledby="tab-build" tabindex="0">
+          <div class="panel-copy">
+            <h3>Build agents your way</h3>
+            <p>Describe what you need in plain language, start from a template, or write code. Redhill turns your intent into a working agent with the right instructions, tools, and knowledge.</p>
+            <ul class="check-list">
+              <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Visual builder</strong> — design multi-step agents and flows without writing code.</span></li>
+              <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Agent SDK</strong> — define agents as code in Python or TypeScript and version them in Git.</span></li>
+              <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Knowledge bases</strong> — ground every answer in your own docs, wikis, and databases.</span></li>
+              <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Templates</strong> — start from ready-made agents for engineering, operations, and support.</span></li>
+            </ul>
+          </div>
+          <div class="window" aria-hidden="true">
+            <div class="window-bar"><span class="dots"><i></i><i></i><i></i></span><span class="title">agents/support-triage.yaml</span></div>
+<pre class="code"><span class="tk">name</span>: <span class="ts">support-triage</span>
+<span class="tk">model</span>: <span class="tv">auto</span>            <span class="tc"># best model per step</span>
+<span class="tk">instructions</span>: <span class="ts">|</span>
+  <span class="ts">Classify new tickets, draft a reply from</span>
+  <span class="ts">our help center, and escalate urgent ones.</span>
+<span class="tk">tools</span>:
+  - <span class="tv">helpdesk.search_tickets</span>
+  - <span class="tv">crm.lookup_customer</span>
+  - <span class="tv">chat.post_message</span>
+<span class="tk">knowledge</span>:
+  - <span class="ts">help-center</span>
+  - <span class="ts">product-docs</span>
+<span class="tk">guardrails</span>:
+  <span class="tk">require_approval</span>: [<span class="tv">refunds</span>, <span class="tv">account_changes</span>]
+  <span class="tk">monthly_budget_sgd</span>: <span class="tv">250</span></pre>
+          </div>
+        </div>
+
+        <!-- Deploy -->
+        <div class="panel" role="tabpanel" id="panel-deploy" aria-labelledby="tab-deploy" tabindex="0" hidden>
+          <div class="panel-copy">
+            <h3>Deploy anywhere in one click</h3>
+            <p>Ship to production on Redhill's managed cloud. We handle scaling, queues, retries, and secrets, so your agents are always available when work arrives.</p>
+            <ul class="check-list">
+              <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>API endpoints</strong> — call any agent over REST with versioned, authenticated endpoints.</span></li>
+              <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Chat &amp; embed</strong> — publish to team chat or embed an assistant in your own product.</span></li>
+              <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Triggers &amp; schedules</strong> — run on a schedule, from webhooks, or when events happen in connected tools.</span></li>
+              <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Environments</strong> — promote agents safely from development to staging to production.</span></li>
+            </ul>
+          </div>
+          <div class="window" aria-hidden="true">
+            <div class="window-bar"><span class="dots"><i></i><i></i><i></i></span><span class="title">support-triage · Deployments</span><span class="status done">Live</span></div>
+            <ul class="deploy-list">
+              <li>
+                <span class="icon"><svg class="i" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span>
+                <span class="txt"><strong>REST API</strong><span>POST /v1/agents/support-triage/runs</span></span>
+                <span class="switch on"></span>
+              </li>
+              <li>
+                <span class="icon"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span>
+                <span class="txt"><strong>Team chat</strong><span>#support-escalations</span></span>
+                <span class="switch on"></span>
+              </li>
+              <li>
+                <span class="icon"><svg class="i" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
+                <span class="txt"><strong>Event trigger</strong><span>on: helpdesk.ticket.created</span></span>
+                <span class="switch on"></span>
+              </li>
+              <li>
+                <span class="icon"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+                <span class="txt"><strong>Schedule</strong><span>weekdays at 08:00 — backlog digest</span></span>
+                <span class="switch on"></span>
+              </li>
+              <li>
+                <span class="icon"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+                <span class="txt"><strong>Website widget</strong><span>embed.js · help center</span></span>
+                <span class="switch"></span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Manage -->
+        <div class="panel" role="tabpanel" id="panel-manage" aria-labelledby="tab-manage" tabindex="0" hidden>
+          <div class="panel-copy">
+            <h3>Manage with full visibility and control</h3>
+            <p>Every run is traced, measured, and auditable. Know exactly what your agents did, what it cost, and how to make them better.</p>
+            <ul class="check-list">
+              <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Run traces</strong> — inspect every step, tool call, and model response.</span></li>
+              <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Evaluations</strong> — test changes against real examples before they reach users.</span></li>
+              <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Approvals</strong> — require human sign-off before sensitive actions are taken.</span></li>
+              <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Usage &amp; cost controls</strong> — set budgets and alerts per agent, team, or workspace.</span></li>
+            </ul>
+          </div>
+          <div class="window" aria-hidden="true">
+            <div class="window-bar"><span class="dots"><i></i><i></i><i></i></span><span class="title">Runs · last 24 hours</span></div>
+            <div class="runs">
+              <div class="runs-row runs-head"><span>Run</span><span>Agent</span><span>Status</span><span>Time</span><span>Cost</span></div>
+              <div class="runs-row"><span class="mono">#18342</span><span class="mono">pr-reviewer</span><span class="pill run">Running</span><span class="mono">—</span><span class="mono">—</span></div>
+              <div class="runs-row"><span class="mono">#18341</span><span class="mono">invoice-triage</span><span class="pill ok">Success</span><span class="mono">18s</span><span class="mono">S$0.03</span></div>
+              <div class="runs-row"><span class="mono">#18340</span><span class="mono">support-triage</span><span class="pill wait">Approval</span><span class="mono">11s</span><span class="mono">S$0.02</span></div>
+              <div class="runs-row"><span class="mono">#18339</span><span class="mono">daily-brief</span><span class="pill ok">Success</span><span class="mono">32s</span><span class="mono">S$0.05</span></div>
+              <div class="runs-row"><span class="mono">#18338</span><span class="mono">crm-sync</span><span class="pill ok">Success</span><span class="mono">1m 04s</span><span class="mono">S$0.04</span></div>
+            </div>
+            <div class="runs-foot"><span>Budget alerts: on</span><span>Audit log: enabled</span><span>Env: production</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Solutions ============ -->
+  <section class="section section-alt" id="solutions">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Solutions</span>
+        <h2>AI agents for the work that matters</h2>
+        <p>Redhill agents plug into the systems you already run and take on the repetitive, multi-step work that slows teams down.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card solution-card reveal" style="--d:0">
+          <span class="icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span>
+          <h3>Coding assistance</h3>
+          <p class="sub">An AI teammate for your engineering workflow.</p>
+          <ul class="check-list">
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Generate, refactor, and explain code across your repositories</li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Automated pull request reviews and test generation</li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Bug triage from issue report to proposed fix</li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Documentation that stays in sync with your code</li>
+          </ul>
+          <div class="examples">
+            <span class="label">Popular agents</span>
+            <div class="tags"><span class="tag">pr-reviewer</span><span class="tag">test-writer</span><span class="tag">bug-fixer</span><span class="tag">docs-sync</span></div>
+          </div>
+        </article>
+        <article class="card solution-card reveal" style="--d:1">
+          <span class="icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v4a3 3 0 0 0 3 3H14"/></svg></span>
+          <h3>Workflow automation</h3>
+          <p class="sub">Turn multi-step business processes into reliable agents.</p>
+          <ul class="check-list">
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Document intake, data extraction, and routing</li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Ticket triage and customer-support reply drafting</li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Data sync and reporting across business systems</li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Human-in-the-loop approvals for sensitive steps</li>
+          </ul>
+          <div class="examples">
+            <span class="label">Popular agents</span>
+            <div class="tags"><span class="tag">invoice-triage</span><span class="tag">support-triage</span><span class="tag">crm-sync</span><span class="tag">lead-enricher</span></div>
+          </div>
+        </article>
+        <article class="card solution-card reveal" style="--d:2">
+          <span class="icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.9 2.1 2.1.9-2.1.9L19 21l-.9-2.1-2.1-.9 2.1-.9z"/></svg></span>
+          <h3>Productivity enhancement</h3>
+          <p class="sub">A personal assistant that knows how you work.</p>
+          <ul class="check-list">
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Meeting notes, summaries, and action items</li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Research and drafting grounded in your knowledge base</li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Inbox and calendar triage</li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Daily briefings and scheduled reports</li>
+          </ul>
+          <div class="examples">
+            <span class="label">Popular agents</span>
+            <div class="tags"><span class="tag">daily-brief</span><span class="tag">meeting-notes</span><span class="tag">research-assistant</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ How it works ============ -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">How it works</span>
+        <h2>From idea to production agent in four steps</h2>
+        <p>No infrastructure to provision and no glue code to maintain. If you can describe the job, you can ship the agent.</p>
+      </div>
+      <ol class="steps" style="list-style:none">
+        <li class="step reveal" style="--d:0">
+          <span class="step-num">01</span>
+          <h3>Describe</h3>
+          <p>Start from a template or describe the agent in plain language. Redhill drafts the instructions, tools, and test cases for you.</p>
+        </li>
+        <li class="step reveal" style="--d:1">
+          <span class="step-num">02</span>
+          <h3>Connect</h3>
+          <p>Grant scoped access to the tools and knowledge your agent needs, using pre-built connectors or your own APIs.</p>
+        </li>
+        <li class="step reveal" style="--d:2">
+          <span class="step-num">03</span>
+          <h3>Test &amp; evaluate</h3>
+          <p>Run the agent in a sandbox, compare versions against evaluation sets, and add guardrails before go-live.</p>
+        </li>
+        <li class="step reveal" style="--d:3">
+          <span class="step-num">04</span>
+          <h3>Deploy &amp; monitor</h3>
+          <p>Ship to an API, chat, schedule, or webhook in one click — then track every run, cost, and outcome.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ Features ============ -->
+  <section class="section section-alt" id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Features</span>
+        <h2>Everything you need to run agents in production</h2>
+        <p>The building blocks serious teams need — available from the very first agent you create.</p>
+      </div>
+      <div class="grid grid-4">
+        <div class="card feature reveal" style="--d:0">
+          <span class="icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span>
+          <h3>Model-flexible</h3>
+          <p>Use leading foundation models, route by cost or quality, and switch providers without rewriting your agent.</p>
+        </div>
+        <div class="card feature reveal" style="--d:1">
+          <span class="icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+          <h3>Knowledge &amp; memory</h3>
+          <p>Ground agents in your docs, wikis, and databases with managed retrieval and long-term memory.</p>
+        </div>
+        <div class="card feature reveal" style="--d:2">
+          <span class="icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></svg></span>
+          <h3>Connectors &amp; tools</h3>
+          <p>Pre-built connectors for common business apps, plus OpenAPI import and an SDK for anything custom.</p>
+        </div>
+        <div class="card feature reveal" style="--d:3">
+          <span class="icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></span>
+          <h3>Visual builder + SDK</h3>
+          <p>Design flows visually or define agents as code, with Git-based versioning and instant rollbacks.</p>
+        </div>
+        <div class="card feature reveal" style="--d:0">
+          <span class="icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <h3>Guardrails &amp; approvals</h3>
+          <p>Scoped permissions, content filters, spending limits, and human approval steps for sensitive actions.</p>
+        </div>
+        <div class="card feature reveal" style="--d:1">
+          <span class="icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>
+          <h3>Observability</h3>
+          <p>Step-by-step traces, logs, latency, and cost for every run, with alerts when something drifts.</p>
+        </div>
+        <div class="card feature reveal" style="--d:2">
+          <span class="icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+          <h3>Evaluation suites</h3>
+          <p>Regression tests and side-by-side comparisons, so every change ships with confidence.</p>
+        </div>
+        <div class="card feature reveal" style="--d:3">
+          <span class="icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg></span>
+          <h3>Team workspaces</h3>
+          <p>Shared agents, role-based access, and separate environments for development and production.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Audience ============ -->
+  <section class="section" id="customers">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Who it's for</span>
+        <h2>Built for individuals and businesses of every size</h2>
+        <p>Start on your own in minutes, then scale the same agents across your team and organization.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card audience-card reveal" style="--d:0">
+          <span class="icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+          <span class="who">Individuals</span>
+          <h3>Developers, freelancers &amp; creators</h3>
+          <ul>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Personal coding assistant and automations</li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Ready-made templates — no setup required</li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Free plan, upgrade when you need more</li>
+          </ul>
+          <a class="link-arrow" href="pricing.html">See Free &amp; Pro plans <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="card audience-card reveal" style="--d:1">
+          <span class="icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg></span>
+          <span class="who">Teams &amp; SMBs</span>
+          <h3>Growing teams that want leverage</h3>
+          <ul>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Shared workspace and agent library</li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Role-based access and approval flows</li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Pooled usage with simple per-seat pricing</li>
+          </ul>
+          <a class="link-arrow" href="pricing.html">See Team plan <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="card audience-card reveal" style="--d:2">
+          <span class="icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></svg></span>
+          <span class="who">Enterprises</span>
+          <h3>Organizations with scale &amp; compliance needs</h3>
+          <ul>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>SSO, SCIM, and detailed audit logs</li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Private networking and data residency options</li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Dedicated support, SLA, and custom terms</li>
+          </ul>
+          <a class="link-arrow" href="contact.html?topic=sales&amp;plan=enterprise">Talk to sales <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Security ============ -->
+  <section class="section section-alt" id="security">
+    <div class="container split">
+      <div class="reveal">
+        <span class="kicker">Security &amp; trust</span>
+        <h2>Security and control, built in from day one</h2>
+        <p class="lead">Agents act on your behalf, so we treat security as part of the product. You decide what each agent can see and do, and every action is logged.</p>
+        <p class="muted">Your data stays yours. Customer content is used only to provide the service to you and is never used to train AI models without your explicit permission.</p>
+        <a class="link-arrow" href="privacy.html">Read our Privacy Policy <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="sec-grid reveal" style="--d:1">
+        <div class="sec-item">
+          <span class="icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+          <div><h3>Encryption</h3><p>TLS in transit and AES-256 at rest.</p></div>
+        </div>
+        <div class="sec-item">
+          <span class="icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg></span>
+          <div><h3>Access control</h3><p>Roles, scoped permissions, and SSO.</p></div>
+        </div>
+        <div class="sec-item">
+          <span class="icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
+          <div><h3>Audit logs</h3><p>Every run, tool call, and change recorded.</p></div>
+        </div>
+        <div class="sec-item">
+          <span class="icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>
+          <div><h3>Data isolation</h3><p>Workspaces are logically isolated.</p></div>
+        </div>
+        <div class="sec-item">
+          <span class="icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <div><h3>Human approvals</h3><p>Sign-off gates for sensitive actions.</p></div>
+        </div>
+        <div class="sec-item">
+          <span class="icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span>
+          <div><h3>Spend limits</h3><p>Budgets and alerts per agent or team.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Pricing preview ============ -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Pricing</span>
+        <h2>Simple subscription plans that scale with you</h2>
+        <p>Start free. Upgrade when your agents take on more work. Save 20% with annual billing.</p>
+      </div>
+      <div class="plans three">
+        <div class="plan reveal" style="--d:0">
+          <h3>Free</h3>
+          <p class="plan-desc">For individuals exploring what AI agents can do.</p>
+          <div class="price"><span class="cur">S$</span><span class="amount">0</span><span class="unit">/ month</span></div>
+          <p class="price-note">Free forever</p>
+          <a class="btn btn-ghost btn-block" href="contact.html?topic=signup&amp;plan=free">Get started free</a>
+          <ul>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>2 active agents</li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>500 agent runs / month</li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Core connectors &amp; templates</li>
+          </ul>
+        </div>
+        <div class="plan featured reveal" style="--d:1">
+          <span class="plan-badge">Most popular</span>
+          <h3>Pro</h3>
+          <p class="plan-desc">For professionals who rely on agents every day.</p>
+          <div class="price"><span class="cur">S$</span><span class="amount">39</span><span class="unit">/ month</span></div>
+          <p class="price-note">or S$31/month billed annually</p>
+          <a class="btn btn-primary btn-block" href="contact.html?topic=signup&amp;plan=pro">Start 14-day trial</a>
+          <ul>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>20 active agents</li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>10,000 agent runs / month</li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>All connectors, triggers &amp; evaluations</li>
+          </ul>
+        </div>
+        <div class="plan reveal" style="--d:2">
+          <h3>Team</h3>
+          <p class="plan-desc">For teams building and sharing agents together.</p>
+          <div class="price"><span class="cur">S$</span><span class="amount">79</span><span class="unit">/ seat / month</span></div>
+          <p class="price-note">or S$63/seat/month billed annually</p>
+          <a class="btn btn-ghost btn-block" href="contact.html?topic=signup&amp;plan=team">Start 14-day trial</a>
+          <ul>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Unlimited agents</li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>50,000 pooled runs / month</li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Shared workspaces, RBAC &amp; approvals</li>
+          </ul>
+        </div>
+      </div>
+      <div class="enterprise-strip reveal">
+        <div>
+          <h3>Enterprise</h3>
+          <p>SSO &amp; SCIM, audit logs, private networking, custom limits, uptime SLA, and a dedicated success manager.</p>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn btn-ghost" href="pricing.html">Compare all plans</a>
+          <a class="btn btn-primary" href="contact.html?topic=sales&amp;plan=enterprise">Contact sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section section-alt" id="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">FAQ</span>
+        <h2>Frequently asked questions</h2>
+      </div>
+      <div class="faq reveal">
+        <details name="faq" open>
+          <summary>What is an AI agent?</summary>
+          <div class="answer"><p>An AI agent is software that uses an AI model to understand a goal, plan the steps, and take actions with tools — such as reading a repository, updating a ticket, or sending a report — rather than only answering a single question. Redhill gives you everything needed to build, deploy, and manage these agents.</p></div>
+        </details>
+        <details name="faq">
+          <summary>Do I need to know how to code?</summary>
+          <div class="answer"><p>No. You can create agents with the visual builder and templates. Developers who prefer code can use the Redhill SDK and manage agents in Git — both approaches work on the same platform.</p></div>
+        </details>
+        <details name="faq">
+          <summary>Which AI models does Redhill support?</summary>
+          <div class="answer"><p>Redhill works with multiple leading foundation models. You can let the platform route each step to a suitable model automatically, or pin specific models per agent. Model usage is included in your plan's run allowance.</p></div>
+        </details>
+        <details name="faq">
+          <summary>How is Redhill priced?</summary>
+          <div class="answer"><p>Redhill is a cloud-based SaaS product offered on subscription plans billed monthly or annually. There is a free plan, paid Pro and Team plans, and custom Enterprise agreements. See the <a href="pricing.html">pricing page</a> for details.</p></div>
+        </details>
+        <details name="faq">
+          <summary>Is my data secure?</summary>
+          <div class="answer"><p>Yes. Data is encrypted in transit and at rest, workspaces are isolated, and you control exactly which tools and data each agent can access. We do not use your content to train AI models without your permission. Read our <a href="privacy.html">Privacy Policy</a> to learn more.</p></div>
+        </details>
+        <details name="faq">
+          <summary>Can I cancel at any time?</summary>
+          <div class="answer"><p>Yes. You can cancel from your billing settings at any time, and your plan stays active until the end of the current billing period. See our <a href="refund.html">Refund &amp; Cancellation Policy</a>.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="cta-band reveal">
+        <h2>Put your first AI agent to work today</h2>
+        <p>Create a free account in minutes, or talk to our team about rolling out agents across your organization.</p>
+        <div class="actions">
+          <a class="btn btn-primary btn-lg" href="pricing.html">Start for free</a>
+          <a class="btn btn-ghost btn-lg" href="contact.html?topic=demo">Book a demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Redhill home">
+          <img src="assets/img/logo.svg" alt="" width="30" height="30">
+          <span>Redhill</span>
+        </a>
+        <p>The all-in-one AI agent development platform. Build, deploy, and manage AI agents for coding, workflow automation, and productivity — delivered as a cloud SaaS subscription.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#platform">Platform</a></li>
+          <li><a href="#solutions">Solutions</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="contact.html?topic=demo">Book a demo</a></li>
+          <li><a href="contact.html?topic=partnership">Partnerships</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="refund.html">Refund &amp; Cancellation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-contact">
+        <h4>Contact</h4>
+        <ul>
+          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:hello@redhill.top">hello@redhill.top</a></li>
+          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>60 Paya Lebar Road, #06-28, Paya Lebar Square, Singapore 409051</span></li>
+          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Mon–Fri, 9:00–18:00</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Redhill Vertex Pte. Ltd. (UEN 202652464M). All rights reserved.</span>
+      <span>Prices in SGD. Subscriptions renew automatically until cancelled.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

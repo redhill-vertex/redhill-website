@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found — Redhill</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#08090d">
+  <!--
+    Self-contained on purpose: GitHub Pages serves this file for ANY missing URL
+    (e.g. /repo/a/b/c), so relative paths to assets would not resolve reliably.
+  -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23FF4D5A'/%3E%3Cstop offset='1' stop-color='%23FF8A3D'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M4.5 24.5 12.2 14l4.7 6.1 3.5-4.4 7.1 8.8Z' fill='%23fff'/%3E%3Ccircle cx='21.6' cy='9.4' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; display: grid; place-items: center; padding: 24px;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #eceef4; text-align: center; -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(620px 420px at 50% 0%, rgba(255, 77, 90, 0.22), transparent 62%),
+        #08090d;
+    }
+    .wrap { max-width: 520px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 700; font-size: 1.15rem; }
+    .code {
+      margin: 40px 0 8px; font-size: clamp(5rem, 18vw, 8rem); font-weight: 800; line-height: 1; letter-spacing: -0.05em;
+      background: linear-gradient(135deg, #ff4d5a, #ff8a3d); -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    h1 { margin: 0 0 12px; font-size: 1.6rem; letter-spacing: -0.02em; }
+    p { margin: 0 0 32px; color: #a0a7b8; line-height: 1.6; }
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; padding: 12px 22px; border-radius: 10px;
+      font-weight: 600; font-size: 0.95rem; text-decoration: none; border: 1px solid transparent;
+    }
+    .btn-primary { color: #fff; background: linear-gradient(135deg, #ff4d5a, #ff8a3d); }
+    .btn-ghost { color: #eceef4; background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.14); }
+    .btn:focus-visible, .logo:focus-visible { outline: 2px solid #ff8a3d; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="logo" href="/" data-home>
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="g404" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF4D5A"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient></defs>
+        <rect width="32" height="32" rx="9" fill="url(#g404)"/>
+        <path d="M4.5 24.5 12.2 14l4.7 6.1 3.5-4.4 7.1 8.8Z" fill="#fff"/>
+        <circle cx="21.6" cy="9.4" r="2.6" fill="#fff"/>
+      </svg>
+      Redhill
+    </a>
+    <div class="code" aria-hidden="true">404</div>
+    <h1>This page wandered off</h1>
+    <p>The page you're looking for doesn't exist or has been moved. Let's get you back on track.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/" data-home>Back to home</a>
+      <a class="btn btn-ghost" href="/contact.html" data-base-link="contact.html">Contact us</a>
+    </div>
+  </main>
+  <script>
+    // Work out the site root so links work both for
+    //   https://<user>.github.io/<repo>/   (project site)  and
+    //   https://<custom-domain>/  or  https://<user>.github.io/  (root site).
+    (function () {
+      var apply = function (base) {
+        document.querySelectorAll("[data-home]").forEach(function (a) { a.href = base; });
+        document.querySelectorAll("[data-base-link]").forEach(function (a) { a.href = base + a.getAttribute("data-base-link"); });
+      };
+      var first = location.pathname.split("/").filter(Boolean)[0];
+      if (!first || !window.fetch) return apply("/");
+      var candidate = "/" + first + "/";
+      fetch(candidate + "assets/img/logo.svg", { method: "HEAD" })
+        .then(function (r) { apply(r.ok ? candidate : "/"); })
+        .catch(function () { apply("/"); });
+    })();
+  </script>
+</body>
+</html>
