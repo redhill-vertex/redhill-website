@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const { email, plans } = window.REDHILL;
+  const { email, plans, offers } = window.REDHILL;
   const query = new URLSearchParams(location.search);
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => Array.from(document.querySelectorAll(selector));
@@ -9,11 +9,14 @@
   try {
     if (!lang) lang = localStorage.getItem(preference);
   } catch { /* Language can still be selected via the URL. */ }
-  // Keep the original English alongside the Chinese copy for in-place switching.
-  const translations = $$("[data-zh]").map(el => [el, el.textContent]);
-  const placeholders = $$("[data-placeholder-zh]").map(el => [el, el.placeholder]);
-  const quantities = Object.fromEntries(plans.map(({ id }) => [id, count(query.get(id))]));
-  let offer = query.get("package") === "workspace" ? "workspace" : "bundle";
+  const messages = window.REDHILL_I18N;
+  const escapeHTML = text => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+  const requested = query.get("package") === "workspace" ? "workspace" : "bundle";
+  // Never reprice an old, unavailable selection as a different package.
+  let unavailable = !offers[requested].available;
+  let offer = unavailable ? "bundle" : requested;
+  const quantities = Object.fromEntries(plans.map(({ id }) => [id, unavailable ? 0 : count(query.get(id))]));
   function count(value) {
     return Math.min(99, Math.max(0, Math.floor(Number(value) || 0)));
   }
@@ -24,23 +27,31 @@
     const {signal} = controller;
     const listen = (el, event, handler) => el.addEventListener(event, handler, {signal});
     const zh = lang === "zh";
-    const t = (en, cn) => zh ? cn : en;
+    const t = (key, values) => {
+      const text = messages[key][zh ? "zh" : "en"];
+      return values ? text.replace(/\{(\w+)\}/g, (_, name) => values[name]) : text;
+    };
+    // Only escaped text goes into HTML templates. Form fields and drafts use plain text.
+    const h = (key, values) => escapeHTML(t(key, values));
     const icon = name => `<svg class="icon" aria-hidden="true"><use href="#icon-${name}"></use></svg>`;
-    const brand = '<a href="index.html" class="brand"><img src="assets/img/logo.svg" alt="" width="44" height="36">Redhill Vertex</a>';
-    const links = plans.filter(plan => plan.id !== "pro").map(plan => [plan.type, plan.name, plan.zh]);
-    const workspaceLinks = (icons) => links.map(([id, en, cn]) =>
-      `<a href="workspaces.html#${id}">${icons ? icon(id) : ""}${t(en, cn)}</a>`).join("");
-    const contact = t("Contact us", "联系我们");
-    const teams = t("For teams", "企业服务");
-    const company = t("Company", "关于我们");
-    const pricing = t("Pricing", "价格");
-    const spaces = t("Workspaces", "工作空间");
+    const brand = `<a href="index.html" class="brand"><img src="assets/img/logo.svg" alt="" width="44" height="36">${h("common.brand")}</a>`;
+    const links = plans.filter(plan => plan.id !== "pro");
+    const workspaceLinks = (icons) => links.map(({type}) =>
+      `<a href="workspaces.html#${type}">${icons ? icon(type) : ""}${h("workspaces." + type + ".name")}</a>`).join("");
+    const contact = h("nav.contact");
+    const teams = h("nav.teams");
+    const company = h("nav.company");
+    const pricing = h("nav.pricing");
+    const spaces = h("nav.workspaces");
     const home = location.pathname.endsWith("/") || location.pathname.endsWith("index.html");
     const teamURL = (home ? "" : "index.html") + "#teams";
 
-    document.documentElement.lang = t("en", "zh-CN");
-    for (const [el, en] of translations) el.textContent = t(en, el.dataset.zh);
-    for (const [el, en] of placeholders) el.placeholder = t(en, el.dataset.placeholderZh);
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    $$("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+    for (const attr of ["content", "placeholder", "aria-label"]) {
+      const key = "data-i18n-" + attr;
+      $$("[" + key + "]").forEach(el => el.setAttribute(attr, t(el.getAttribute(key))));
+    }
     $(".site-header").innerHTML = `
       <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
         <symbol id="icon-up-right" viewBox="0 0 24 24"><path d="M5.5 18.5 18 6M6 6h12v12"/></symbol>
@@ -55,7 +66,7 @@
       </svg>
       <div class="wrap nav">
         ${brand}
-        <nav class="nav-links" id="navigation" aria-label="${t("Main", "主导航")}">
+        <nav class="nav-links" id="navigation" aria-label="${h("nav.main")}">
           <div class="menu">
             <button class="nav-trigger" aria-expanded="false" aria-controls="products">${spaces}${icon("chevron")}</button>
             <div class="popover" id="products" hidden>${workspaceLinks(true)}</div>
@@ -66,22 +77,22 @@
           <a href="contact.html" class="mobile-only">${contact}</a>
         </nav>
         <div class="tools">
-          <button class="lang" aria-label="${t("切换到中文", "Switch to English")}">${icon("globe")}${t("中文", "EN")}</button>
+          <button class="lang" aria-label="${h("nav.switchLabel")}">${icon("globe")}${h("nav.switchText")}</button>
           <a class="btn" href="contact.html">${contact} ${icon("up-right")}</a>
-          <button class="nav-toggle" aria-controls="navigation" aria-label="${t("Menu", "菜单")}" aria-expanded="false"></button>
+          <button class="nav-toggle" aria-controls="navigation" aria-label="${h("nav.menu")}" aria-expanded="false"></button>
         </div>
       </div>`;
     $(".site-footer").innerHTML = `
       <div class="wrap footer-grid">
-        <div>${brand}<p>${t("Developer infrastructure", "开发基础设施")}<br>${t("Singapore", "新加坡")}</p></div>
+        <div>${brand}<p>${h("common.tagline")}</p></div>
         <div><h3>${spaces}</h3>${workspaceLinks(false)}</div>
-        <div><h3>Redhill Vertex</h3><a href="${teamURL}">${teams}</a><a href="pricing.html">${pricing}</a><a href="about.html">${company}</a></div>
-        <div><h3>${contact}</h3><a href="mailto:${email}">${email}</a><a href="contact.html">${t("Request a quote", "获取报价")} ↗</a></div>
+        <div><h3>${h("common.brand")}</h3><a href="${teamURL}">${teams}</a><a href="pricing.html">${pricing}</a><a href="about.html">${company}</a></div>
+        <div><h3>${contact}</h3><a href="mailto:${escapeHTML(email)}">${escapeHTML(email)}</a><a href="contact.html">${h("common.quote")} ↗</a></div>
       </div>
       <div class="wrap fine">
-        <span>© ${new Date().getFullYear()} Redhill Vertex Pte. Ltd.</span>
-        <nav aria-label="${t("Legal", "政策")}">
-          <a href="privacy.html">${t("Privacy", "隐私政策")}</a><a href="terms.html">${t("Terms", "服务条款")}</a><a href="refund.html">${t("Refunds", "退款政策")}</a>
+        <span>© ${new Date().getFullYear()} ${h("common.company")}</span>
+        <nav aria-label="${h("footer.legal")}">
+          <a href="privacy.html">${h("footer.privacy")}</a><a href="terms.html">${h("footer.terms")}</a><a href="refund.html">${h("footer.refund")}</a>
         </nav>
       </div>`;
     $$(".nav-links>a").forEach(a => {
@@ -120,10 +131,10 @@
     });
     listen(matchMedia("(max-width:940px)"), "change", () => setNav(false));
     listen($(".lang"), "click", () => {
-      const next = t("zh", "en");
+      const next = zh ? "en" : "zh";
       const url = new URL(location.href);
       url.searchParams.set("lang", next);
-      try { localStorage.setItem("rh-language", next); } catch { /* URL fallback */ }
+      try { localStorage.setItem(preference, next); } catch { /* URL fallback */ }
       if (location.protocol !== "file:") history.replaceState(null, "", url);
       query.set("lang", next);
       lang = next;
@@ -139,14 +150,18 @@
       signal.addEventListener("abort", () => clearInterval(timer));
     }
     // Only known plan IDs and bounded whole quantities enter a quote.
-    const amount = value => "S$" + value.toLocaleString("en-SG");
-    const planName = plan => t(plan.name, plan.zh);
+    const amount = (value, kind = offer) => {
+      const currency = offers[kind].currency;
+      const prefix = currency === "CNY" && zh ? "¥" : currency + " ";
+      return prefix + value.toLocaleString("en-US");
+    };
+    const notice = $(".stock-notice");
+    if (notice) notice.hidden = !unavailable;
+    const planName = plan => t("plans." + plan.id + ".name");
     const chosen = () => plans.filter(plan => quantities[plan.id]);
     const unitPrice = plan => plan[offer];
     const total = () => plans.reduce((sum, plan) => sum + quantities[plan.id] * unitPrice(plan), 0);
-    const packageName = () => offer === "bundle"
-      ? t("Claude Team Premium subscription + managed proxy", "Claude Team Premium 订阅 + 托管网络代理")
-      : t("Workspace only · No subscription or proxy", "仅工作空间 · 不含订阅及网络代理");
+    const packageName = () => t("pricing.summary." + offer);
     function selectionURL(path) {
       const url = new URL(path, location.href);
       url.searchParams.set("package", offer);
@@ -159,14 +174,10 @@
     }
     $$("[data-price]").forEach(el => {
       const plan = plans.find(plan => plan.id === el.dataset.price);
-      el.textContent = amount(plan.bundle);
-    });
-    $$("[data-spec]").forEach(el => {
-      const plan = plans.find(plan => plan.id === el.dataset.spec);
-      el.textContent = t(plan.spec, plan.specZh);
+      el.textContent = amount(plan.bundle, "bundle");
     });
     function receipt() {
-      return chosen().map(plan => `<div><span>${planName(plan)} × ${quantities[plan.id]}</span><b>${amount(unitPrice(plan) * quantities[plan.id])}</b></div>`).join("");
+      return chosen().map(plan => `<div><span>${escapeHTML(planName(plan))} × ${quantities[plan.id]}</span><b>${amount(unitPrice(plan) * quantities[plan.id])}</b></div>`).join("");
     }
     if ($(".estimator")) {
       const lines = $(".estimate-lines");
@@ -174,23 +185,24 @@
       const update = () => {
         const hasItems = chosen().length > 0;
         $(".quote-type").textContent = packageName();
-        $(".receipt").innerHTML = receipt() || t("Add a workspace to see the breakdown.", "请选择工作空间，查看费用明细。");
+        $(".receipt").innerHTML = receipt() || h("pricing.summary.empty");
         $("#total").textContent = amount(total());
         $(".request").href = selectionURL("contact.html?topic=quote");
-        $(".request span").textContent = hasItems ? t("Request a quote", "获取报价") : t("Ask about pricing", "咨询价格");
+        $(".request span").textContent = hasItems ? t("common.quote") : t("pricing.ask");
       };
       for (const plan of plans) {
         const id = plan.id;
+        const name = planName(plan);
         const row = document.createElement("div");
         row.className = "plan";
         row.innerHTML = `
           <img src="assets/img/${plan.type}.svg" alt="" width="66" height="50">
-          <div class="plan-text"><h3>${planName(plan)}</h3><p>${t(plan.spec, plan.specZh)}</p></div>
-          <span class="price" data-unit="${id}"></span>
+          <div class="plan-text"><h3>${escapeHTML(name)}</h3><p>${h("plans." + id + ".spec")}</p></div>
+          <div class="plan-rate"><span class="price" data-unit="${id}"></span><small>${h("plans.per." + plan.type)}</small></div>
           <div class="stepper">
-            <button type="button" aria-label="${t("Remove", "减少")} ${planName(plan)}">−</button>
-            <input type="number" min="0" max="99" step="1" inputmode="numeric" aria-label="${planName(plan)} ${t("quantity","数量")}">
-            <button type="button" aria-label="${t("Add", "增加")} ${planName(plan)}">+</button>
+            <button type="button" aria-label="${h("pricing.remove", {plan: name})}">−</button>
+            <input type="number" min="0" max="99" step="1" inputmode="numeric" aria-label="${h("pricing.quantity", {plan: name})}">
+            <button type="button" aria-label="${h("pricing.add", {plan: name})}">+</button>
           </div>`;
         lines.append(row);
         const [less, more] = row.querySelectorAll("button");
@@ -209,15 +221,19 @@
         listen(input, "blur", () => set(input.value));
       }
       const showPackage = () => {
-        $$("[data-package]").forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.package === offer)));
+        $$("[data-package]").forEach(btn => {
+          const kind = btn.dataset.package;
+          btn.disabled = !offers[kind].available;
+          btn.setAttribute("aria-pressed", String(kind === offer));
+        });
         $$("[data-description]").forEach(el => { el.hidden = el.dataset.description !== offer; });
         for (const plan of plans) {
           lines.querySelector(`[data-unit="${plan.id}"]`).textContent = amount(unitPrice(plan));
         }
         update();
       };
-      $(".package-switch").hidden = false;
       $$("[data-package]").forEach(btn => listen(btn, "click", () => {
+        if (!offers[btn.dataset.package].available) return;
         offer = btn.dataset.package;
         showPackage();
         remember();
@@ -227,6 +243,8 @@
       listen(lines, "input", remember);
       listen(lines, "click", remember);
       function remember() {
+        unavailable = false;
+        notice.hidden = true;
         if (location.protocol !== "file:") history.replaceState(null, "", selectionURL(location.href));
       }
     }
@@ -243,10 +261,10 @@
       function showQuote() {
         selection.hidden = topic.value !== "quote" || !chosen().length;
         if (selection.hidden) return;
-        selection.innerHTML = `<p class="quote-type">${packageName()}</p>
+        selection.innerHTML = `<p class="quote-type">${escapeHTML(packageName())}</p>
           <div class="receipt">${receipt()}</div>
-          <div class="edit"><b>${amount(total())} ${t("/ month", "每月")}</b>
-          <a class="text-link">${t("Edit selection","修改配置")}</a></div>`;
+          <div class="edit"><b>${amount(total())} ${h("plans.month")}</b>
+          <a class="text-link">${h("contact.edit")}</a></div>`;
         selection.querySelector("a").href = selectionURL("pricing.html");
       }
       showQuote();
@@ -257,15 +275,17 @@
       listen(topic, "change", showQuote);
       listen(form, "input", () => { status.textContent = ""; fallback.hidden = true; });
       function draft() {
-        const subject = "[Redhill Vertex] " + topic.selectedOptions[0].textContent;
+        const subject = t("contact.draft.subject", {brand: t("common.brand"), topic: topic.selectedOptions[0].textContent});
         const lines = [form.elements.sender.value.trim(), form.elements.email.value.trim(), ""];
         if (!selection.hidden) {
-          lines.push(packageName());
+          lines.push(packageName(), t("contact.draft.currency", {currency: offers[offer].currency}));
           chosen().forEach(plan => {
-            const spec = t(plan.spec, plan.specZh);
-            lines.push(`${planName(plan)} × ${quantities[plan.id]} (${spec}) · ${amount(unitPrice(plan))} × ${quantities[plan.id]} = ${amount(unitPrice(plan) * quantities[plan.id])}`);
+            const spec = t("plans." + plan.id + ".spec");
+            const quantity = quantities[plan.id];
+            const rate = amount(unitPrice(plan)) + " " + t("plans.per." + plan.type);
+            lines.push(`${planName(plan)} (${spec}) · ${rate} × ${quantity} = ${amount(unitPrice(plan) * quantity)}`);
           });
-          lines.push(t("Monthly estimate ", "月费估算 ") + amount(total()), "");
+          lines.push(t("contact.draft.total", {amount: amount(total())}), "");
         }
         lines.push(form.elements.message.value.trim());
         return {subject, body:lines.join("\n")};
@@ -273,9 +293,9 @@
       async function copy(value, target, manual) {
         try {
           await navigator.clipboard.writeText(value);
-          target.textContent = t("Copied to clipboard.", "已复制。");
+          target.textContent = t("contact.copied");
         } catch {
-          target.textContent = t("Select and copy the text manually.", "请手动选择并复制文本。");
+          target.textContent = t("contact.manual");
           if (manual) {
             fallback.value = value;
             fallback.hidden = false;
@@ -292,7 +312,7 @@
       listen(form, "submit", e => {
         e.preventDefault();
         const {subject, body} = draft();
-        status.textContent = t("If your email app didn’t open, copy the message and email ", "如果邮件应用未打开，请复制内容并发送至 ") + email;
+        status.textContent = t("contact.mailFallback", {email});
         location.href = "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       });
     }
@@ -302,7 +322,7 @@
       $$('a[href*=".html"]').forEach(a => {
         if (a.protocol !== "mailto:") {
           const url = new URL(a.href);
-          url.searchParams.set("lang", t("en","zh"));
+          url.searchParams.set("lang", zh ? "zh" : "en");
           a.href = url.href;
         }
       });

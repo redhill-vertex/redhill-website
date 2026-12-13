@@ -33,6 +33,7 @@ jobs:
       # Publish only the website files (not README, workflow files, etc.)
       - name: Collect site files
         run: |
+          node scripts/sync-copy.mjs
           mkdir -p _site
           cp -r ./*.html assets robots.txt _site/
 

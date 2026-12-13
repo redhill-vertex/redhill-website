@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Page not found | Redhill Vertex</title>
+  <title data-i18n="notFound.title">Page not found | Redhill Vertex</title>
   <style>
     body{margin:0;display:grid;place-items:center;min-height:100vh;background:#f6f8ff;color:#101622;font:16px/1.5 system-ui,sans-serif}
     main{text-align:center;padding:30px}
@@ -14,18 +14,25 @@
   </style>
 </head>
 <body>
-  <main><b>404</b><h1>Page not found</h1><a href="/">Back to Redhill Vertex</a></main>
+  <main><b>404</b><h1 data-i18n="notFound.heading">Page not found</h1><a href="/" data-i18n="notFound.back">Back to home page</a></main>
   <script>
     const link = document.querySelector("a");
     if (location.protocol === "file:") link.href = "index.html";
     else if (location.pathname.startsWith("/redhill-website/")) link.href = "/redhill-website/";
-    try {
-      if (localStorage.getItem("rh-language") === "zh") {
-        document.documentElement.lang = "zh-CN";
-        document.querySelector("h1").textContent = "未找到页面";
-        link.textContent = "返回 Redhill Vertex";
-      }
-    } catch { /* English fallback */ }
+    // A missing URL can be nested. Resolve translations from the site's home URL.
+    let lang = new URLSearchParams(location.search).get("lang");
+    try { lang ||= localStorage.getItem("rh-language"); } catch { /* Use the URL preference. */ }
+    if (lang === "zh" || lang === "en") link.search = "?lang=" + lang;
+    const script = document.createElement("script");
+    script.src = new URL("assets/js/i18n.js", link.href);
+    script.onload = () => {
+      const zh = lang === "zh";
+      document.documentElement.lang = zh ? "zh-CN" : "en";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        el.textContent = window.REDHILL_I18N[el.dataset.i18n][zh ? "zh" : "en"];
+      });
+    };
+    document.head.append(script);
   </script>
 </body>
 </html>

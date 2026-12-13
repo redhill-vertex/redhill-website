@@ -3,55 +3,61 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-zh="工作空间价格 · Redhill Vertex">Workspace pricing | Redhill Vertex</title>
-  <meta name="description" content="Compare monthly workspace estimates with or without a Claude Team Premium subscription and managed proxy service. Prices in SGD.">
+  <title data-i18n="pricing.title">Workspace pricing and team estimates | Redhill Vertex</title>
+  <meta name="description" data-i18n-content="pricing.description" content="Estimate monthly team costs in Chinese yuan (CNY) for local setups, Linux VMs and dedicated Macs with Claude Team Premium and a managed proxy.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
   <link rel="stylesheet" href="assets/css/style.css">
   <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/i18n.js"></script>
   <script defer src="assets/js/main.js"></script>
 </head>
 <body>
-  <a href="#main" class="skip" data-zh="跳到正文">Skip to content</a>
+  <a href="#main" class="skip" data-i18n="common.skip">Skip to content</a>
   <header class="site-header">
-    <nav class="wrap fallback"><a href="index.html">Redhill Vertex</a><a href="workspaces.html">Workspaces</a><a href="pricing.html">Pricing</a><a href="contact.html">Contact</a></nav>
+    <nav class="wrap fallback"><a href="index.html" data-i18n="common.brand">Redhill Vertex</a><a href="workspaces.html" data-i18n="nav.workspaces">Workspaces</a><a href="pricing.html" data-i18n="nav.pricing">Pricing</a><a href="contact.html" data-i18n="nav.contactShort">Contact</a></nav>
   </header>
   <main id="main">
     <div class="wrap inner-title price-title">
-      <p class="label" data-zh="价格">Pricing</p>
-      <h1 data-zh="估算团队月费">Estimate your monthly cost</h1>
-      <div class="package-switch" role="group" aria-label="Subscription" hidden>
-        <button type="button" data-package="bundle" data-zh="含 Claude 订阅">With Claude</button>
-        <button type="button" data-package="workspace" data-zh="仅工作空间">Workspace only</button>
+      <p class="label" data-i18n="nav.pricing">Pricing</p>
+      <h1 data-i18n="pricing.heading">Estimate your team’s monthly costs</h1>
+      <div class="package-switch" role="group" data-i18n-aria-label="pricing.packageLabel" aria-label="Plan type">
+        <button type="button" data-package="bundle" aria-pressed="true" data-i18n="plans.withClaude">With Claude</button>
+        <button type="button" data-package="workspace" aria-pressed="false" disabled>
+          <span data-i18n="pricing.workspaceOnly">Workspace only</span>
+          <span class="stock-badge" data-i18n="pricing.outOfStock">Out of stock</span>
+        </button>
       </div>
-      <p class="package-info" data-description="bundle" data-zh="每份套餐含 1 个 Claude Team Premium 订阅席位和托管网络代理服务。下方为每份套餐的月费总价。">Each bundle includes one Claude Team Premium seat and managed proxy service. Prices below are full monthly totals.</p>
-      <p class="package-info" data-description="workspace" data-zh="仅包含工作空间及配置支持。自备 AI 订阅，不含网络代理服务。请根据需要选择数量。" hidden>Bring your own AI subscription. These rates cover the workspace and setup support only, without a managed proxy.</p>
+      <p class="stock-notice" data-i18n="pricing.unavailable" hidden>Workspace only is out of stock. Your previous selection hasn’t been loaded.</p>
+      <p class="package-info" data-description="bundle" data-i18n="pricing.bundleInfo">Select a quantity for each plan to see your monthly breakdown. Each bundle includes one Claude Team Premium seat and a managed proxy.</p>
+      <p class="package-info" data-description="workspace" data-i18n="pricing.workspaceInfo" hidden>Workspace and setup support only. No subscription or proxy is included.</p>
     </div>
     <section class="wrap estimator">
       <div>
         <div class="estimate-lines"></div>
-        <noscript>Enable JavaScript to estimate prices or <a href="contact.html">contact us for a quote</a>.</noscript>
-        <p class="note" data-zh="以上为新加坡元参考月价，未含税。订阅资格、地区可用性、设备库存及最终价格以书面确认为准。">Estimates are in Singapore dollars before tax. Subscription eligibility, regional availability, hardware and final prices are subject to written confirmation.</p>
-        <a class="text-link" href="workspaces.html"><span data-zh="比较工作空间">Compare workspaces</span><svg class="icon" aria-hidden="true"><use href="#icon-right"></use></svg></a>
+        <noscript><span data-i18n="pricing.noScript">Enable JavaScript to estimate costs or</span> <a href="contact.html" data-i18n="pricing.noScriptContact">email us for a quote</a>.</noscript>
+        <p class="note" data-description="bundle" data-i18n="pricing.disclaimer">Monthly estimates are in Chinese yuan (CNY) before tax. We confirm subscription eligibility, regional availability, hardware availability, billing currency and final pricing in writing. Dedicated Macs are for permitted software development and testing only.</p>
+        <p class="note" data-description="workspace" data-i18n="pricing.workspaceDisclaimer" hidden>Workspace-only estimates are in Singapore dollars (SGD) per month before tax. The written quote confirms availability, billing currency and the final amount.</p>
+        <a class="text-link" href="workspaces.html"><span data-i18n="pricing.compare">Compare workspaces</span><svg class="icon" aria-hidden="true"><use href="#icon-right"></use></svg></a>
       </div>
       <aside class="estimate-summary">
-        <h3 data-zh="月费估算">Monthly estimate</h3>
+        <h3 data-i18n="pricing.estimate">Monthly estimate</h3>
         <div aria-live="polite" aria-atomic="true">
           <p class="quote-type"></p>
           <div class="receipt"></div>
-          <div class="total"><strong id="total"></strong><span data-zh="每月">/ month</span></div>
+          <div class="total"><strong id="total"></strong><span data-i18n="plans.month">/ month</span></div>
         </div>
-        <a class="btn request" href="contact.html?topic=quote"><span data-zh="获取报价">Request a quote</span><svg class="icon" aria-hidden="true"><use href="#icon-up-right"></use></svg></a>
-        <p class="note" data-zh="无需付款，发送询价前可以核对配置。">No payment required. Review your selection before sending.</p>
+        <a class="btn request" href="contact.html?topic=quote"><span data-i18n="common.quote">Request a team quote</span><svg class="icon" aria-hidden="true"><use href="#icon-up-right"></use></svg></a>
+        <p class="note" data-i18n="pricing.review">Requesting a quote does not place an order, reserve hardware or start billing.</p>
       </aside>
     </section>
     <div class="band"><div class="wrap strip">
-      <div><h3 data-zh="有其他配置需求吗？">Custom requirements?</h3><p data-zh="告诉我们构建任务、团队人数和期望的开始时间。">Tell us about your build workloads, team size and preferred start date.</p></div>
-      <a class="btn secondary" href="contact.html?topic=team"><span data-zh="咨询企业方案">Discuss a team plan</span><svg class="icon" aria-hidden="true"><use href="#icon-up-right"></use></svg></a>
+      <div><h3 data-i18n="pricing.team.heading">Custom setups and phased rollouts</h3><p data-i18n="pricing.team.intro">For custom configurations or a phased rollout, include your team size, workloads and target start date in your request.</p></div>
+      <a class="btn secondary" href="contact.html?topic=team"><span data-i18n="pricing.team.cta">Request a custom quote</span><svg class="icon" aria-hidden="true"><use href="#icon-up-right"></use></svg></a>
     </div></div>
   </main>
   <footer class="site-footer">
-    <div class="wrap fallback"><a href="index.html">Redhill Vertex</a><a href="about.html">Company</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refunds</a></div>
+    <div class="wrap fallback"><a href="index.html" data-i18n="common.brand">Redhill Vertex</a><a href="about.html" data-i18n="nav.company">Company</a><a href="terms.html" data-i18n="footer.terms">Terms</a><a href="privacy.html" data-i18n="footer.privacy">Privacy</a><a href="refund.html" data-i18n="footer.refund">Refunds</a></div>
   </footer>
 </body>
 </html>

@@ -3,18 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-zh="新加坡托管开发环境 · Redhill Vertex">Managed developer workspaces in Singapore | Redhill Vertex</title>
-  <meta name="description" content="Redhill Vertex sets up local AI coding tools, managed Linux VMs and dedicated Mac development environments for software teams.">
+  <title data-i18n="home.title">Managed development environments for teams | Redhill Vertex</title>
+  <meta name="description" data-i18n-content="home.description" content="Redhill Vertex offers local setups, hosted Linux VMs and dedicated Mac minis. Each bundle includes one Claude Team Premium seat and a managed proxy.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
   <link rel="stylesheet" href="assets/css/style.css">
   <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/i18n.js"></script>
   <script defer src="assets/js/main.js"></script>
 </head>
 <body>
-  <a href="#main" class="skip" data-zh="跳到正文">Skip to content</a>
+  <a href="#main" class="skip" data-i18n="common.skip">Skip to content</a>
   <header class="site-header">
-    <nav class="wrap fallback"><a href="index.html">Redhill Vertex</a><a href="workspaces.html">Workspaces</a><a href="pricing.html">Pricing</a><a href="contact.html">Contact</a></nav>
+    <nav class="wrap fallback"><a href="index.html" data-i18n="common.brand">Redhill Vertex</a><a href="workspaces.html" data-i18n="nav.workspaces">Workspaces</a><a href="pricing.html" data-i18n="nav.pricing">Pricing</a><a href="contact.html" data-i18n="nav.contactShort">Contact</a></nav>
   </header>
   <main id="main">
     <section class="hero">
@@ -23,71 +24,81 @@
         <svg class="routes" viewBox="0 0 1500 700" preserveAspectRatio="none" fill="none">
           <path d="M660 500Q646 352 805 322Q946 36 1236 133T1610 316" />
         </svg>
-        <span class="station sg"><span class="site-label"><span data-zh="新加坡">Singapore</span><time class="sg-clock"></time></span></span>
+        <span class="station sg"><span class="site-label"><span data-i18n="common.location">Singapore</span><time class="sg-clock"></time></span></span>
         <span class="station west"></span><span class="station south"></span>
       </div>
       <div class="wrap hero-content">
-        <p class="label" data-zh="开发基础设施">Developer infrastructure</p>
-        <h1><span data-zh="本地编程。">Code locally.</span><br><span data-zh="远程构建。">Build remotely.</span></h1>
-        <p class="intro" data-zh="本地开发、新加坡云端虚拟机和独享 Mac，均可搭配 Claude Team Premium 订阅和托管网络代理。">Pair a Claude Team Premium subscription and managed proxy with your local setup, a cloud VM or a dedicated Mac in Singapore.</p>
+        <p class="label" data-i18n="common.tagline">Developer tools and infrastructure</p>
+        <h1><span data-i18n="home.hero.line1">Managed dev</span><br><span data-i18n="home.hero.line2">environments</span></h1>
+        <p class="intro" data-i18n="home.hero.intro">We set up AI coding tools on your computers and host Linux VMs and dedicated Mac minis. Each bundle includes one Claude Team Premium seat and a managed proxy.</p>
         <div class="actions">
-          <a class="btn" href="#workspaces"><span data-zh="探索工作空间">Explore workspaces</span><svg class="icon" aria-hidden="true"><use href="#icon-down"></use></svg></a>
-          <a class="btn secondary" href="pricing.html"><span data-zh="查看价格">View pricing</span></a>
+          <a class="btn" href="#workspaces"><span data-i18n="home.hero.explore">Compare options</span><svg class="icon" aria-hidden="true"><use href="#icon-down"></use></svg></a>
+          <a class="btn secondary" href="pricing.html"><span data-i18n="home.hero.pricing">Estimate costs</span></a>
         </div>
       </div>
     </section>
 
     <section id="workspaces" class="wrap options" aria-labelledby="workspace-title">
-      <h2 id="workspace-title" class="sr-only" data-zh="工作空间选项">Available workspaces</h2>
+      <h2 id="workspace-title" class="sr-only" data-i18n="home.options.heading">Choose a development environment</h2>
       <a class="option" href="workspaces.html#local">
         <div class="option-top"><img src="assets/img/local.svg" width="100" height="76" alt=""><svg class="icon" aria-hidden="true"><use href="#icon-up-right"></use></svg></div>
-        <h3 data-zh="本地开发">Local setup</h3>
-        <p data-zh="代码留在自己的电脑上。我们按你的日常工作流程配置编辑器、命令行和 AI 工具。">Keep your code on your laptop. We configure your editor, CLI and AI tools around the way you work.</p>
-        <span class="option-rate"><span data-zh="含 Claude 订阅">With Claude</span> <b data-price="local"></b> <span data-zh="每月">/ mo</span></span>
+        <h3 data-i18n="plans.local.name">Basic · Local setup</h3>
+        <p data-i18n="home.options.local">Keep your editor and local working copy. We help configure your command line and AI coding tools.</p>
+        <span class="option-rate">
+          <span class="option-prices"><b data-price="local"></b></span>
+          <span data-i18n="plans.unit.local">per developer per month</span>
+        </span>
       </a>
       <a class="option" href="workspaces.html#cloud">
         <div class="option-top"><img src="assets/img/cloud.svg" width="100" height="76" alt=""><svg class="icon" aria-hidden="true"><use href="#icon-up-right"></use></svg></div>
-        <h3 data-zh="云端虚拟机">Cloud VM</h3>
-        <p data-zh="通过 SSH 连接托管的 Linux 开发环境，使用预先配置好的工具和依赖。">Connect over SSH to a managed Linux workspace with your tools and dependencies in place.</p>
-        <span class="option-rate"><span data-zh="含 Claude 订阅">With Claude</span> <b data-price="standard"></b> / <b data-price="pro"></b> <span data-zh="每月">/ mo</span></span>
+        <h3 data-i18n="workspaces.cloud.name">Cloud VM</h3>
+        <p data-i18n="home.options.cloud">Connect to Linux over SSH. Choose Standard for everyday coding and tests, or Pro for containers and larger builds.</p>
+        <span class="option-rate">
+          <span class="option-prices"><span><span data-i18n="plans.standard.tier">Standard</span> <b data-price="standard"></b></span>
+            <span><span data-i18n="plans.pro.tier">Pro</span> <b data-price="pro"></b></span></span>
+          <span data-i18n="plans.unit.cloud">per VM per month</span>
+        </span>
       </a>
       <a class="option" href="workspaces.html#mac">
         <div class="option-top"><img src="assets/img/mac.svg" width="100" height="76" alt=""><svg class="icon" aria-hidden="true"><use href="#icon-up-right"></use></svg></div>
-        <h3 data-zh="独享 Mac">Dedicated Mac</h3>
-        <p data-zh="独享一台 Mac mini M6，用于 Xcode 构建、iOS 测试和原生 macOS 开发。">Use a dedicated Mac mini M6 for Xcode builds, iOS testing and native macOS development.</p>
-        <span class="option-rate"><span data-zh="含 Claude 订阅">With Claude</span> <b data-price="mac"></b> <span data-zh="每月">/ mo</span></span>
+        <h3 data-i18n="plans.mac.name">Max · Dedicated Mac</h3>
+        <p data-i18n="home.options.mac">Build apps in Xcode and test them in the iOS Simulator on a dedicated Mac mini M6.</p>
+        <span class="option-rate">
+          <span class="option-prices"><b data-price="mac"></b></span>
+          <span data-i18n="plans.unit.mac">per Mac per month</span>
+        </span>
       </a>
     </section>
 
     <section class="band" id="teams">
       <div class="wrap split team">
         <div>
-          <p class="label" data-zh="企业服务">For teams</p>
-          <h2 data-zh="一个团队，多种开发环境。">One team, different setups.</h2>
-          <p class="intro" data-zh="移动团队要用 Mac，后端团队更习惯 Linux。我们统一安排环境配置、人员交接和账单管理。">Your mobile team needs Macs. Your backend team prefers Linux. We coordinate setup, handovers and billing across both.</p>
+          <p class="label" data-i18n="nav.teams">For teams</p>
+          <h2 data-i18n="home.teams.heading">One monthly bill for all workspaces</h2>
+          <p class="intro" data-i18n="home.teams.intro">Mix Linux VMs for backend engineers, dedicated Macs for iOS developers and local setups for the rest of your team.</p>
           <ul class="checks">
-            <li><span data-zh="按岗位确定工具链">Define a toolchain for each role</span></li>
-            <li><span data-zh="随人员变动开通或回收工作空间">Set up or retire workspaces as your team changes</span></li>
-            <li><span data-zh="用一张月度账单核对各项开支">Review costs together in one monthly statement</span></li>
+            <li><span data-i18n="home.teams.tools">Standardize tools and runtimes by role</span></li>
+            <li><span data-i18n="home.teams.access">Update access when people join, change roles or leave</span></li>
+            <li><span data-i18n="home.teams.billing">Check monthly costs by workspace type and quantity</span></li>
           </ul>
-          <a class="btn" href="contact.html?topic=team"><span data-zh="咨询团队部署">Plan a team rollout</span><svg class="icon" aria-hidden="true"><use href="#icon-up-right"></use></svg></a>
+          <a class="btn" href="contact.html?topic=team"><span data-i18n="home.teams.cta">Discuss a team setup</span><svg class="icon" aria-hidden="true"><use href="#icon-up-right"></use></svg></a>
         </div>
         <img class="team-art" src="assets/img/team.svg" width="520" height="402" loading="lazy" alt="">
       </div>
     </section>
 
     <section class="wrap split faq">
-      <div><p class="label" data-zh="常见问题">FAQ</p><h2 data-zh="工作空间答疑">Workspace questions</h2></div>
+      <div><p class="label" data-i18n="home.faq.label">FAQ</p><h2 data-i18n="home.faq.heading">Workspaces and subscriptions</h2></div>
       <div>
-        <details><summary><span data-zh="可以继续用现在的编辑器吗？">Can I keep using my current editor?</span></summary><p data-zh="可以。本地开发沿用你现有的编辑器和命令行工具。云端虚拟机则可通过支持 SSH 的编辑器或终端访问远程文件。">Yes. For local development, we work with the editor and command-line tools you already use. For a cloud VM, use an SSH-compatible editor or terminal to work on remote files.</p></details>
-        <details><summary><span data-zh="套餐包含 Claude 订阅吗？">Is a Claude subscription included?</span></summary><p data-zh="含订阅的四档套餐都已计入一个 Claude Team Premium 席位和托管网络代理，无需再加工作空间费用。已有订阅可在价格页选择「仅工作空间」。订阅资格和可用地区需在开通前确认。">Each Claude bundle includes one Team Premium seat, managed proxy service and your chosen workspace in a single monthly price. Already subscribed? Select “Workspace only” on the pricing page. Eligibility and regional availability are confirmed before setup.</p></details>
-        <details><summary><span data-zh="代码存放在哪里？">Where does my code live?</span></summary><p data-zh="本地开发时，工作副本保存在自己的电脑上。远程开发时，工作副本存放在新加坡的虚拟机或 Mac 上。与其他服务共享的数据取决于代码仓库和 AI 工具的设置。">With a local setup, your working copy stays on your computer. With a VM or Mac, the working copy lives on your remote machine in Singapore. Your repository and AI tool settings determine what is shared with other services.</p></details>
-        <details><summary><span data-zh="团队能混合使用不同的工作空间吗？">Can a team mix different workspaces?</span></summary><p data-zh="可以。例如，后端工程师使用 Linux 虚拟机，iOS 开发人员使用独享 Mac。告诉我们所需的组合，即可获取统一的团队报价。">Yes. For example, backend engineers can use Linux VMs while iOS developers use dedicated Macs. Send us the mix you need for a single team quote.</p></details>
+        <details><summary><span data-i18n="home.faq.editor.question">Can we keep our current editors?</span></summary><p data-i18n="home.faq.editor.answer">Yes. For local work, keep your editor. For a Linux VM, use an editor with SSH support or connect from a terminal.</p></details>
+        <details><summary><span data-i18n="home.faq.subscription.question">Does the monthly price include Claude and a proxy?</span></summary><p data-i18n="home.faq.subscription.answer">Yes. Each available bundle covers the workspace, one Claude Team Premium seat and a managed proxy. The workspace-only option is out of stock. Subscriptions are subject to provider eligibility and regional restrictions.</p></details>
+        <details><summary><span data-i18n="home.faq.code.question">Where is our code stored?</span></summary><p data-i18n="home.faq.code.answer">Your working copy lives on your computer or on your VM or Mac in Singapore. Your repository and AI tool settings determine where code syncs and what AI services receive.</p></details>
+        <details><summary><span data-i18n="home.faq.mix.question">Can we combine workspace types in one quote?</span></summary><p data-i18n="home.faq.mix.answer">Yes. Enter the number of local setups, VMs and dedicated Macs on the pricing page to see the monthly total and request a team quote.</p></details>
       </div>
     </section>
   </main>
   <footer class="site-footer">
-    <div class="wrap fallback"><a href="index.html">Redhill Vertex</a><a href="about.html">Company</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refunds</a></div>
+    <div class="wrap fallback"><a href="index.html" data-i18n="common.brand">Redhill Vertex</a><a href="about.html" data-i18n="nav.company">Company</a><a href="terms.html" data-i18n="footer.terms">Terms</a><a href="privacy.html" data-i18n="footer.privacy">Privacy</a><a href="refund.html" data-i18n="footer.refund">Refunds</a></div>
   </footer>
 </body>
 </html>
