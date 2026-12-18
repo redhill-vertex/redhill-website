@@ -3,74 +3,88 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="workspaces.title">Development workspaces and setup | Redhill Vertex</title>
-  <meta name="description" data-i18n-content="workspaces.description" content="Compare local setups, managed Linux VMs and dedicated Mac minis. See what we configure and what your team manages.">
+  <title data-i18n="services.title">Products and services | Redhill Vertex</title>
+  <meta name="description" data-i18n-content="services.description" content="Explore AI task automation, remote development environments and cloud deployments for your team.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script defer src="assets/js/config.js"></script>
-  <script defer src="assets/js/i18n.js"></script>
-  <script defer src="assets/js/main.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
+  <script defer src="assets/js/config.js?v=2"></script>
+  <script defer src="assets/js/i18n.js?v=2"></script>
+  <script defer src="assets/js/main.js?v=2"></script>
 </head>
 <body>
   <a href="#main" class="skip" data-i18n="common.skip">Skip to content</a>
   <header class="site-header">
-    <nav class="wrap fallback"><a href="index.html" data-i18n="common.brand">Redhill Vertex</a><a href="workspaces.html" data-i18n="nav.workspaces">Workspaces</a><a href="pricing.html" data-i18n="nav.pricing">Pricing</a><a href="contact.html" data-i18n="nav.contactShort">Contact</a></nav>
+    <nav class="wrap fallback"><a href="index.html" data-i18n="common.brand">Redhill Vertex</a><a href="workspaces.html" data-i18n="nav.services">Services</a><a href="pricing.html" data-i18n="nav.pricing">Pricing</a><a href="contact.html" data-i18n="nav.contactShort">Contact</a></nav>
   </header>
   <main id="main">
     <div class="wrap inner-title">
-      <p class="label" data-i18n="nav.workspaces">Workspaces</p>
-      <h1 data-i18n="workspaces.heading">Choose a development environment</h1>
-      <div class="jump"><a class="text-link" href="#local"><span data-i18n="workspaces.local.name">Local setup</span><svg class="icon" aria-hidden="true"><use href="#icon-down"></use></svg></a><a class="text-link" href="#cloud"><span data-i18n="workspaces.cloud.name">Cloud VM</span><svg class="icon" aria-hidden="true"><use href="#icon-down"></use></svg></a><a class="text-link" href="#mac"><span data-i18n="workspaces.mac.name">Dedicated Mac</span><svg class="icon" aria-hidden="true"><use href="#icon-down"></use></svg></a></div>
+      <p class="label" data-i18n="nav.services">Services</p>
+      <h1 data-i18n="services.heading">Services for your project</h1>
+      <div class="jump">
+        <a class="text-link" href="#ai"><span data-i18n="services.ai.name">AI SaaS</span><svg class="icon" aria-hidden="true"><use href="#icon-down"></use></svg></a>
+        <a class="text-link" href="#workspace"><span data-i18n="services.workspace.name">Online workspaces</span><svg class="icon" aria-hidden="true"><use href="#icon-down"></use></svg></a>
+        <a class="text-link" href="#cloud"><span data-i18n="services.cloud.name">Cloud services</span><svg class="icon" aria-hidden="true"><use href="#icon-down"></use></svg></a>
+      </div>
     </div>
-    <section id="local" class="product wrap">
-      <figure class="blueprint"><img src="assets/img/local.svg" alt="" width="224" height="168"><figcaption><span data-i18n="workspaces.local.caption">Your computer</span></figcaption></figure>
+    <section id="ai" class="product wrap">
+      <figure class="blueprint">
+        <img src="assets/img/ai.svg" alt="" width="224" height="168">
+        <figcaption data-i18n="services.ai.caption">AI task scheduling</figcaption>
+      </figure>
       <div>
-        <h2 data-i18n="plans.local.name">Basic · Local setup</h2>
-        <p class="intro" data-i18n="workspaces.local.intro">Developers write and build code on their own computers. We help set up their tools remotely. Your team manages the hardware and operating system.</p>
-        <ul class="checks"><li><span data-i18n="workspaces.local.tools">Keep your preferred editor, terminal and extensions.</span></li><li><span data-i18n="workspaces.local.subscription">We help configure your AI coding tools and command line.</span></li><li><span data-i18n="workspaces.local.test">We test the setup with a sample project and provide a setup guide for your team.</span></li></ul>
-        <p class="note" data-i18n="workspaces.local.note">Setup support is billed per developer. No remote host is included.</p>
+        <h2 data-i18n="services.ai.name">AI SaaS</h2>
+        <p class="intro" data-i18n="services.ai.intro">Use AI agents for recurring development tasks. For example, an agent can summarize build logs and flag likely causes of failure for an engineer to review.</p>
+        <ul class="checks">
+          <li><span data-i18n="services.ai.first">Define inputs, expected outputs and review criteria.</span></li>
+          <li><span data-i18n="services.ai.second">Set up a task queue and execution order for each project.</span></li>
+          <li><span data-i18n="services.ai.third">Choose which steps need human review before work continues.</span></li>
+        </ul>
         <div class="actions">
-          <span class="price-from"><small data-i18n="workspaces.bundle">Claude Team Premium + managed proxy</small><b data-price="local"></b> <span data-i18n="plans.unit.local">per developer per month</span></span>
-          <a class="text-link" href="pricing.html?local=1"><span data-i18n="workspaces.estimate">Estimate costs</span><svg class="icon" aria-hidden="true"><use href="#icon-right"></use></svg></a>
+          <a class="text-link" href="pricing.html?service=ai"><span data-i18n="services.ai.cta">Discuss AI SaaS</span><svg class="icon" aria-hidden="true"><use href="#icon-right"></use></svg></a>
+        </div>
+      </div>
+    </section>
+    <section id="workspace" class="product wrap">
+      <figure class="blueprint">
+        <img src="assets/img/local.svg" alt="" width="224" height="168">
+        <figcaption data-i18n="services.workspace.caption">Remote development</figcaption>
+      </figure>
+      <div>
+        <h2 data-i18n="services.workspace.name">Online workspaces</h2>
+        <p class="intro" data-i18n="services.workspace.intro">Developers connect from an editor or terminal to write, run and debug code remotely. Shared setup instructions make it easier to start a new project.</p>
+        <ul class="checks">
+          <li><span data-i18n="services.workspace.first">Configure runtimes, dependencies and debugging tools for the project.</span></li>
+          <li><span data-i18n="services.workspace.second">Connect over SSH and assign access to each team member.</span></li>
+          <li><span data-i18n="services.workspace.third">Verify the setup with a sample build and document it for reuse.</span></li>
+        </ul>
+        <div class="actions">
+          <a class="text-link" href="pricing.html?service=workspace"><span data-i18n="services.workspace.cta">Discuss online workspaces</span><svg class="icon" aria-hidden="true"><use href="#icon-right"></use></svg></a>
         </div>
       </div>
     </section>
     <section id="cloud" class="product wrap">
-      <figure class="blueprint"><img src="assets/img/cloud.svg" alt="" width="224" height="168"><figcaption><span data-i18n="workspaces.cloud.caption">Managed Linux</span></figcaption></figure>
+      <figure class="blueprint">
+        <img src="assets/img/cloud.svg" alt="" width="224" height="168">
+        <figcaption data-i18n="services.cloud.caption">Build and deploy</figcaption>
+      </figure>
       <div>
-        <h2 data-i18n="workspaces.cloud.name">Cloud VM</h2>
-        <p class="intro" data-i18n="workspaces.cloud.intro">Connect over SSH to build and test on a Linux VM we host. Your team manages project dependencies, repositories and data.</p>
-        <ul class="checks"><li><span data-i18n="workspaces.cloud.setup">We install language runtimes and build tools and set up SSH key access.</span></li><li><span data-i18n="workspaces.cloud.subscription">Both plans are billed per VM. Each VM comes with one Claude Team Premium seat and a managed proxy.</span></li></ul>
-        <p class="note" data-i18n="workspaces.cloud.note">Choose Standard for coding, scripts and tests. Pro adds CPU and memory for larger builds, containers and concurrent services.</p>
+        <h2 data-i18n="services.cloud.name">Cloud services</h2>
+        <p class="intro" data-i18n="services.cloud.intro">Plan compute, storage and networking around your application and release process. Configure development, testing and production environments separately.</p>
+        <ul class="checks">
+          <li><span data-i18n="services.cloud.first">Size compute resources for the number and demands of concurrent jobs.</span></li>
+          <li><span data-i18n="services.cloud.second">Connect build and test jobs to your existing delivery pipeline.</span></li>
+          <li><span data-i18n="services.cloud.third">Agree on monitoring, backups, recovery and support before launch.</span></li>
+        </ul>
         <div class="actions">
-          <span class="price-from"><small><span data-i18n="plans.standard.name">Standard · Cloud VM</span> · <span data-i18n="plans.standard.spec">2 vCPUs · 8 GB RAM</span></small><b data-price="standard"></b> <span data-i18n="plans.unit.cloud">per VM per month</span></span>
-          <a class="text-link" href="pricing.html?standard=1"><span data-i18n="workspaces.estimate">Estimate costs</span><svg class="icon" aria-hidden="true"><use href="#icon-right"></use></svg></a>
-        </div>
-        <div class="actions">
-          <span class="price-from"><small><span data-i18n="plans.pro.name">Pro · Cloud VM</span> · <span data-i18n="plans.pro.spec">4 vCPUs · 16 GB RAM</span></small><b data-price="pro"></b> <span data-i18n="plans.unit.cloud">per VM per month</span></span>
-          <a class="text-link" href="pricing.html?pro=1"><span data-i18n="workspaces.estimate">Estimate costs</span><svg class="icon" aria-hidden="true"><use href="#icon-right"></use></svg></a>
-        </div>
-      </div>
-    </section>
-    <section id="mac" class="product wrap">
-      <figure class="blueprint"><img src="assets/img/mac.svg" alt="" width="224" height="168"><figcaption data-i18n="plans.mac.spec">Mac mini M6 · 16 GB RAM · 256 GB SSD</figcaption></figure>
-      <div>
-        <h2 data-i18n="plans.mac.name">Max · Dedicated Mac</h2>
-        <p class="intro" data-i18n="workspaces.mac.intro">Connect to your Mac mini remotely to build, test and package apps in Xcode. We set up the Mac and network. Your team manages projects and builds.</p>
-        <ul class="checks"><li><span data-i18n="workspaces.mac.exclusive">Your team has exclusive use of the Mac mini throughout the lease.</span></li><li><span data-i18n="workspaces.mac.compatibility">We confirm compatible macOS and Xcode versions with you before setup.</span></li><li><span data-i18n="workspaces.mac.accounts">If you sign or distribute apps, your team manages the Apple Developer account, signing certificates and provisioning profiles.</span></li></ul>
-        <p class="note" data-i18n="workspaces.mac.note">For eligible software development and testing only. We confirm hardware availability, delivery dates and licensing requirements before booking.</p>
-        <div class="actions">
-          <span class="price-from"><small data-i18n="workspaces.bundle">Claude Team Premium + managed proxy</small><b data-price="mac"></b> <span data-i18n="plans.unit.mac">per Mac per month</span></span>
-          <a class="text-link" href="pricing.html?mac=1"><span data-i18n="workspaces.estimate">Estimate costs</span><svg class="icon" aria-hidden="true"><use href="#icon-right"></use></svg></a>
+          <a class="text-link" href="pricing.html?service=cloud"><span data-i18n="services.cloud.cta">Discuss cloud services</span><svg class="icon" aria-hidden="true"><use href="#icon-right"></use></svg></a>
         </div>
       </div>
     </section>
     <div class="band">
       <div class="wrap strip">
-        <div><h3 data-i18n="workspaces.team.heading">Combine workspaces for your team</h3>
-        <p data-i18n="workspaces.team.intro">Share your headcount and tools by role so we can recommend a setup and prepare a quote.</p></div>
-        <a class="btn" href="contact.html?topic=team"><span data-i18n="workspaces.team.cta">Discuss a team setup</span><svg class="icon" aria-hidden="true"><use href="#icon-up-right"></use></svg></a>
+        <div><h3 data-i18n="services.team.heading">Need more than one service?</h3><p data-i18n="services.team.intro">Select the services you need and share your team size and target launch date.</p></div>
+        <a class="btn" href="pricing.html"><span data-i18n="common.quote">Request a quote</span><svg class="icon" aria-hidden="true"><use href="#icon-up-right"></use></svg></a>
       </div>
     </div>
   </main>

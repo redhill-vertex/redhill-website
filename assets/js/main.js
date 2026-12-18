@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const { email, plans, offers } = window.REDHILL;
+  const { email, services } = window.REDHILL;
   const query = new URLSearchParams(location.search);
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => Array.from(document.querySelectorAll(selector));
@@ -12,14 +12,17 @@
   const messages = window.REDHILL_I18N;
   const escapeHTML = text => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
-  const requested = query.get("package") === "workspace" ? "workspace" : "bundle";
-  // Never reprice an old, unavailable selection as a different package.
-  let unavailable = !offers[requested].available;
-  let offer = unavailable ? "bundle" : requested;
-  const quantities = Object.fromEntries(plans.map(({ id }) => [id, unavailable ? 0 : count(query.get(id))]));
-  function count(value) {
-    return Math.min(99, Math.max(0, Math.floor(Number(value) || 0)));
+  // Only service IDs from the current catalog can enter an inquiry.
+  const selected = new Set(services.filter(id => query.getAll("service").includes(id)));
+  const selectedIds = () => services.filter(id => selected.has(id));
+  function serviceURL(path) {
+    const url = new URL(path, location.href);
+    url.search = "";
+    if (query.has("lang") || lang === "zh") url.searchParams.set("lang", lang === "zh" ? "zh" : "en");
+    for (const id of selectedIds()) url.searchParams.append("service", id);
+    return url;
   }
+
   let controller;
   function render() {
     if (controller) controller.abort();
@@ -35,14 +38,14 @@
     const h = (key, values) => escapeHTML(t(key, values));
     const icon = name => `<svg class="icon" aria-hidden="true"><use href="#icon-${name}"></use></svg>`;
     const brand = `<a href="index.html" class="brand"><img src="assets/img/logo.svg" alt="" width="44" height="36">${h("common.brand")}</a>`;
-    const links = plans.filter(plan => plan.id !== "pro");
-    const workspaceLinks = (icons) => links.map(({type}) =>
-      `<a href="workspaces.html#${type}">${icons ? icon(type) : ""}${h("workspaces." + type + ".name")}</a>`).join("");
+    const serviceName = id => t("services." + id + ".name");
+    const serviceLinks = icons => services.map(id =>
+      `<a href="workspaces.html#${id}">${icons ? icon(id) : ""}${escapeHTML(serviceName(id))}</a>`).join("");
     const contact = h("nav.contact");
     const teams = h("nav.teams");
     const company = h("nav.company");
     const pricing = h("nav.pricing");
-    const spaces = h("nav.workspaces");
+    const catalog = h("nav.services");
     const home = location.pathname.endsWith("/") || location.pathname.endsWith("index.html");
     const teamURL = (home ? "" : "index.html") + "#teams";
 
@@ -60,16 +63,16 @@
         <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
         <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M3 12h18"/></symbol>
         <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h.5"/></symbol>
-        <symbol id="icon-local" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="1.5"/><path d="M2 20h20M8 9l2 2-2 2m5 0h3"/></symbol>
+        <symbol id="icon-workspace" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="1.5"/><path d="M2 20h20M8 9l2 2-2 2m5 0h3"/></symbol>
         <symbol id="icon-cloud" viewBox="0 0 24 24"><path d="M7 18.5a5 5 0 1 1 .5-10 6 6 0 0 1 11.6 2 4 4 0 0 1-.6 8Z"/></symbol>
-        <symbol id="icon-mac" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M6 14h4m7 0h.5"/></symbol>
+        <symbol id="icon-ai" viewBox="0 0 24 24"><path d="M10 3c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9Zm9-1v6m-3-3h6"/></symbol>
       </svg>
       <div class="wrap nav">
         ${brand}
         <nav class="nav-links" id="navigation" aria-label="${h("nav.main")}">
           <div class="menu">
-            <button class="nav-trigger" aria-expanded="false" aria-controls="products">${spaces}${icon("chevron")}</button>
-            <div class="popover" id="products" hidden>${workspaceLinks(true)}</div>
+            <button class="nav-trigger" aria-expanded="false" aria-controls="products">${catalog}${icon("chevron")}</button>
+            <div class="popover" id="products" hidden>${serviceLinks(true)}</div>
           </div>
           <a href="${teamURL}">${teams}</a>
           <a href="pricing.html">${pricing}</a>
@@ -85,7 +88,7 @@
     $(".site-footer").innerHTML = `
       <div class="wrap footer-grid">
         <div>${brand}<p>${h("common.tagline")}</p></div>
-        <div><h3>${spaces}</h3>${workspaceLinks(false)}</div>
+        <div><h3>${catalog}</h3>${serviceLinks(false)}</div>
         <div><h3>${h("common.brand")}</h3><a href="${teamURL}">${teams}</a><a href="pricing.html">${pricing}</a><a href="about.html">${company}</a></div>
         <div><h3>${contact}</h3><a href="mailto:${escapeHTML(email)}">${escapeHTML(email)}</a><a href="contact.html">${h("common.quote")} ↗</a></div>
       </div>
@@ -149,107 +152,50 @@
       const timer = setInterval(tick, 1000);
       signal.addEventListener("abort", () => clearInterval(timer));
     }
-    // Only known plan IDs and bounded whole quantities enter a quote.
-    const amount = (value, kind = offer) => {
-      const currency = offers[kind].currency;
-      const prefix = currency === "CNY" && zh ? "¥" : currency + " ";
-      return prefix + value.toLocaleString("en-US");
-    };
-    const notice = $(".stock-notice");
-    if (notice) notice.hidden = !unavailable;
-    const planName = plan => t("plans." + plan.id + ".name");
-    const chosen = () => plans.filter(plan => quantities[plan.id]);
-    const unitPrice = plan => plan[offer];
-    const total = () => plans.reduce((sum, plan) => sum + quantities[plan.id] * unitPrice(plan), 0);
-    const packageName = () => t("pricing.summary." + offer);
-    function selectionURL(path) {
-      const url = new URL(path, location.href);
-      url.searchParams.set("package", offer);
-      for (const { id } of plans) {
-        if (quantities[id]) url.searchParams.set(id, quantities[id]);
-        else url.searchParams.delete(id);
+    const selectedNames = () => selectedIds().map(serviceName).join(zh ? "、" : ", ");
+    const picker = $(".service-picker");
+    const form = $(".inquiry");
+    if (picker || form) {
+      const topic = form?.elements.topic;
+      if (form?.hidden && [...topic.options].some(o => o.value === query.get("topic"))) {
+        topic.value = query.get("topic");
       }
-      if (query.has("lang")) url.searchParams.set("lang", lang);
-      return url.href;
-    }
-    $$("[data-price]").forEach(el => {
-      const plan = plans.find(plan => plan.id === el.dataset.price);
-      el.textContent = amount(plan.bundle, "bundle");
-    });
-    function receipt() {
-      return chosen().map(plan => `<div><span>${escapeHTML(planName(plan))} × ${quantities[plan.id]}</span><b>${amount(unitPrice(plan) * quantities[plan.id])}</b></div>`).join("");
-    }
-    if ($(".estimator")) {
-      const lines = $(".estimate-lines");
-      lines.replaceChildren();
-      const update = () => {
-        const hasItems = chosen().length > 0;
-        $(".quote-type").textContent = packageName();
-        $(".receipt").innerHTML = receipt() || h("pricing.summary.empty");
-        $("#total").textContent = amount(total());
-        $(".request").href = selectionURL("contact.html?topic=quote");
-        $(".request span").textContent = hasItems ? t("common.quote") : t("pricing.ask");
-      };
-      for (const plan of plans) {
-        const id = plan.id;
-        const name = planName(plan);
-        const row = document.createElement("div");
-        row.className = "plan";
-        row.innerHTML = `
-          <img src="assets/img/${plan.type}.svg" alt="" width="66" height="50">
-          <div class="plan-text"><h3>${escapeHTML(name)}</h3><p>${h("plans." + id + ".spec")}</p></div>
-          <div class="plan-rate"><span class="price" data-unit="${id}"></span><small>${h("plans.per." + plan.type)}</small></div>
-          <div class="stepper">
-            <button type="button" aria-label="${h("pricing.remove", {plan: name})}">−</button>
-            <input type="number" min="0" max="99" step="1" inputmode="numeric" aria-label="${h("pricing.quantity", {plan: name})}">
-            <button type="button" aria-label="${h("pricing.add", {plan: name})}">+</button>
-          </div>`;
-        lines.append(row);
-        const [less, more] = row.querySelectorAll("button");
-        const input = row.querySelector("input");
-        const set = (value, editing = false) => {
-          quantities[id] = count(value);
-          if (!editing || value !== "") input.value = quantities[id];
-          less.disabled = quantities[id] === 0;
-          more.disabled = quantities[id] === 99;
-          update();
-        };
-        set(quantities[id]);
-        listen(more, "click", () => set(quantities[id] + 1));
-        listen(less, "click", () => set(quantities[id] - 1));
-        listen(input, "input", () => set(input.value, true));
-        listen(input, "blur", () => set(input.value));
-      }
-      const showPackage = () => {
-        $$("[data-package]").forEach(btn => {
-          const kind = btn.dataset.package;
-          btn.disabled = !offers[kind].available;
-          btn.setAttribute("aria-pressed", String(kind === offer));
-        });
-        $$("[data-description]").forEach(el => { el.hidden = el.dataset.description !== offer; });
-        for (const plan of plans) {
-          lines.querySelector(`[data-unit="${plan.id}"]`).textContent = amount(unitPrice(plan));
+      function syncSelection() {
+        const names = selectedNames();
+        if (picker) {
+          picker.elements.lang.value = zh ? "zh" : "en";
+          picker.elements.topic.value = names ? "quote" : "general";
+          $("#services-summary").textContent = names || t("pricing.empty");
+          $(".request span").textContent = t(names ? "pricing.next" : "pricing.general");
+        } else {
+          $("#selection").hidden = topic.value !== "quote" || !names;
+          $("#selection-list").textContent = names;
+          $("#selection a").href = serviceURL("pricing.html").href;
         }
-        update();
-      };
-      $$("[data-package]").forEach(btn => listen(btn, "click", () => {
-        if (!offers[btn.dataset.package].available) return;
-        offer = btn.dataset.package;
-        showPackage();
-        remember();
-      }));
-      showPackage();
-      // Back navigation and language changes should retain the estimate.
-      listen(lines, "input", remember);
-      listen(lines, "click", remember);
-      function remember() {
-        unavailable = false;
-        notice.hidden = true;
-        if (location.protocol !== "file:") history.replaceState(null, "", selectionURL(location.href));
+        // Keep shareable links free of obsolete query fields and personal details.
+        if (location.protocol !== "file:") {
+          const url = serviceURL(location.href);
+          if (form && (query.has("topic") || topic.value !== "quote")) {
+            url.searchParams.set("topic", topic.value);
+          }
+          if (url.href !== location.href) history.replaceState(null, "", url);
+        }
       }
+      if (picker) {
+        for (const input of picker.querySelectorAll('input[name="service"]')) {
+          input.checked = selected.has(input.value);
+          listen(input, "change", () => {
+            if (input.checked) selected.add(input.value);
+            else selected.delete(input.value);
+            syncSelection();
+          });
+        }
+      } else {
+        listen(topic, "change", syncSelection);
+      }
+      syncSelection();
     }
 
-    const form = $(".inquiry");
     if (form) {
       const topic = form.elements.topic;
       const selection = $("#selection");
@@ -257,35 +203,16 @@
       const status = $("#form-status");
       $(".email").href = "mailto:" + email;
       $(".email").textContent = email;
-      if (form.hidden && [...topic.options].some(o => o.value === query.get("topic"))) topic.value = query.get("topic");
-      function showQuote() {
-        selection.hidden = topic.value !== "quote" || !chosen().length;
-        if (selection.hidden) return;
-        selection.innerHTML = `<p class="quote-type">${escapeHTML(packageName())}</p>
-          <div class="receipt">${receipt()}</div>
-          <div class="edit"><b>${amount(total())} ${h("plans.month")}</b>
-          <a class="text-link">${h("contact.edit")}</a></div>`;
-        selection.querySelector("a").href = selectionURL("pricing.html");
-      }
-      showQuote();
       form.hidden = false;
       $("#copy-email").hidden = false;
       status.textContent = "";
       $("#copy-status").textContent = "";
-      listen(topic, "change", showQuote);
       listen(form, "input", () => { status.textContent = ""; fallback.hidden = true; });
       function draft() {
         const subject = t("contact.draft.subject", {brand: t("common.brand"), topic: topic.selectedOptions[0].textContent});
         const lines = [form.elements.sender.value.trim(), form.elements.email.value.trim(), ""];
         if (!selection.hidden) {
-          lines.push(packageName(), t("contact.draft.currency", {currency: offers[offer].currency}));
-          chosen().forEach(plan => {
-            const spec = t("plans." + plan.id + ".spec");
-            const quantity = quantities[plan.id];
-            const rate = amount(unitPrice(plan)) + " " + t("plans.per." + plan.type);
-            lines.push(`${planName(plan)} (${spec}) · ${rate} × ${quantity} = ${amount(unitPrice(plan) * quantity)}`);
-          });
-          lines.push(t("contact.draft.total", {amount: amount(total())}), "");
+          lines.push(t("contact.draft.services", {services: selectedNames()}), "");
         }
         lines.push(form.elements.message.value.trim());
         return {subject, body:lines.join("\n")};

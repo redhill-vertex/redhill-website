@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="home.title">Managed development environments for teams | Redhill Vertex</title>
-  <meta name="description" data-i18n-content="home.description" content="Redhill Vertex offers local setups, hosted Linux VMs and dedicated Mac minis. Each bundle includes one Claude Team Premium seat and a managed proxy.">
+  <title data-i18n="home.title">AI and cloud services for developers | Redhill Vertex</title>
+  <meta name="description" data-i18n-content="home.description" content="Explore AI SaaS, online workspaces and cloud services for software teams. Schedule tasks, develop remotely and deploy applications with Redhill Vertex.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script defer src="assets/js/config.js"></script>
-  <script defer src="assets/js/i18n.js"></script>
-  <script defer src="assets/js/main.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
+  <script defer src="assets/js/config.js?v=2"></script>
+  <script defer src="assets/js/i18n.js?v=2"></script>
+  <script defer src="assets/js/main.js?v=2"></script>
 </head>
 <body>
   <a href="#main" class="skip" data-i18n="common.skip">Skip to content</a>
   <header class="site-header">
-    <nav class="wrap fallback"><a href="index.html" data-i18n="common.brand">Redhill Vertex</a><a href="workspaces.html" data-i18n="nav.workspaces">Workspaces</a><a href="pricing.html" data-i18n="nav.pricing">Pricing</a><a href="contact.html" data-i18n="nav.contactShort">Contact</a></nav>
+    <nav class="wrap fallback"><a href="index.html" data-i18n="common.brand">Redhill Vertex</a><a href="workspaces.html" data-i18n="nav.services">Services</a><a href="pricing.html" data-i18n="nav.pricing">Pricing</a><a href="contact.html" data-i18n="nav.contactShort">Contact</a></nav>
   </header>
   <main id="main">
     <section class="hero">
@@ -29,44 +29,34 @@
       </div>
       <div class="wrap hero-content">
         <p class="label" data-i18n="common.tagline">Developer tools and infrastructure</p>
-        <h1><span data-i18n="home.hero.line1">Managed dev</span><br><span data-i18n="home.hero.line2">environments</span></h1>
-        <p class="intro" data-i18n="home.hero.intro">We set up AI coding tools on your computers and host Linux VMs and dedicated Mac minis. Each bundle includes one Claude Team Premium seat and a managed proxy.</p>
+        <h1><span data-i18n="home.hero.line1">AI and cloud</span><br><span data-i18n="home.hero.line2">for developers</span></h1>
+        <p class="intro" data-i18n="home.hero.intro">Automate routine tasks with AI, write and debug code in an online workspace, and build, test and deploy applications in the cloud.</p>
         <div class="actions">
-          <a class="btn" href="#workspaces"><span data-i18n="home.hero.explore">Compare options</span><svg class="icon" aria-hidden="true"><use href="#icon-down"></use></svg></a>
-          <a class="btn secondary" href="pricing.html"><span data-i18n="home.hero.pricing">Estimate costs</span></a>
+          <a class="btn" href="#workspaces"><span data-i18n="home.hero.explore">Explore services</span><svg class="icon" aria-hidden="true"><use href="#icon-down"></use></svg></a>
+          <a class="btn secondary" href="pricing.html"><span data-i18n="home.hero.pricing">Get a quote</span></a>
         </div>
       </div>
     </section>
 
     <section id="workspaces" class="wrap options" aria-labelledby="workspace-title">
-      <h2 id="workspace-title" class="sr-only" data-i18n="home.options.heading">Choose a development environment</h2>
-      <a class="option" href="workspaces.html#local">
+      <h2 id="workspace-title" class="sr-only" data-i18n="home.options.heading">Products and services</h2>
+      <a class="option" href="workspaces.html#ai">
+        <div class="option-top"><img src="assets/img/ai.svg" width="100" height="76" alt=""><svg class="icon" aria-hidden="true"><use href="#icon-up-right"></use></svg></div>
+        <h3 data-i18n="services.ai.name">AI SaaS</h3>
+        <p data-i18n="home.options.ai">Assign tasks to AI agents, set the order of execution and review the results in one place.</p>
+        <span class="option-more" data-i18n="home.options.details">Learn more</span>
+      </a>
+      <a class="option" href="workspaces.html#workspace">
         <div class="option-top"><img src="assets/img/local.svg" width="100" height="76" alt=""><svg class="icon" aria-hidden="true"><use href="#icon-up-right"></use></svg></div>
-        <h3 data-i18n="plans.local.name">Basic · Local setup</h3>
-        <p data-i18n="home.options.local">Keep your editor and local working copy. We help configure your command line and AI coding tools.</p>
-        <span class="option-rate">
-          <span class="option-prices"><b data-price="local"></b></span>
-          <span data-i18n="plans.unit.local">per developer per month</span>
-        </span>
+        <h3 data-i18n="services.workspace.name">Online workspaces</h3>
+        <p data-i18n="home.options.workspace">Connect your editor to a remote environment with the tools and project settings your team uses.</p>
+        <span class="option-more" data-i18n="home.options.details">Learn more</span>
       </a>
       <a class="option" href="workspaces.html#cloud">
         <div class="option-top"><img src="assets/img/cloud.svg" width="100" height="76" alt=""><svg class="icon" aria-hidden="true"><use href="#icon-up-right"></use></svg></div>
-        <h3 data-i18n="workspaces.cloud.name">Cloud VM</h3>
-        <p data-i18n="home.options.cloud">Connect to Linux over SSH. Choose Standard for everyday coding and tests, or Pro for containers and larger builds.</p>
-        <span class="option-rate">
-          <span class="option-prices"><span><span data-i18n="plans.standard.tier">Standard</span> <b data-price="standard"></b></span>
-            <span><span data-i18n="plans.pro.tier">Pro</span> <b data-price="pro"></b></span></span>
-          <span data-i18n="plans.unit.cloud">per VM per month</span>
-        </span>
-      </a>
-      <a class="option" href="workspaces.html#mac">
-        <div class="option-top"><img src="assets/img/mac.svg" width="100" height="76" alt=""><svg class="icon" aria-hidden="true"><use href="#icon-up-right"></use></svg></div>
-        <h3 data-i18n="plans.mac.name">Max · Dedicated Mac</h3>
-        <p data-i18n="home.options.mac">Build apps in Xcode and test them in the iOS Simulator on a dedicated Mac mini M6.</p>
-        <span class="option-rate">
-          <span class="option-prices"><b data-price="mac"></b></span>
-          <span data-i18n="plans.unit.mac">per Mac per month</span>
-        </span>
+        <h3 data-i18n="services.cloud.name">Cloud services</h3>
+        <p data-i18n="home.options.cloud">Set up cloud resources for each project, with separate environments for builds, tests and deployments.</p>
+        <span class="option-more" data-i18n="home.options.details">Learn more</span>
       </a>
     </section>
 
@@ -74,26 +64,26 @@
       <div class="wrap split team">
         <div>
           <p class="label" data-i18n="nav.teams">For teams</p>
-          <h2 data-i18n="home.teams.heading">One monthly bill for all workspaces</h2>
-          <p class="intro" data-i18n="home.teams.intro">Mix Linux VMs for backend engineers, dedicated Macs for iOS developers and local setups for the rest of your team.</p>
+          <h2 data-i18n="home.teams.heading">Start with one project</h2>
+          <p class="intro" data-i18n="home.teams.intro">Pick a project your team already works on. Run a task or build, check access and resource needs, then roll out the setup to more developers.</p>
           <ul class="checks">
-            <li><span data-i18n="home.teams.tools">Standardize tools and runtimes by role</span></li>
-            <li><span data-i18n="home.teams.access">Update access when people join, change roles or leave</span></li>
-            <li><span data-i18n="home.teams.billing">Check monthly costs by workspace type and quantity</span></li>
+            <li><span data-i18n="home.teams.tasks">Decide which steps to automate and where to keep human review</span></li>
+            <li><span data-i18n="home.teams.tools">Give new team members a repeatable workspace setup</span></li>
+            <li><span data-i18n="home.teams.cloud">Size cloud resources for build frequency and concurrency</span></li>
           </ul>
-          <a class="btn" href="contact.html?topic=team"><span data-i18n="home.teams.cta">Discuss a team setup</span><svg class="icon" aria-hidden="true"><use href="#icon-up-right"></use></svg></a>
+          <a class="btn" href="contact.html?topic=team"><span data-i18n="home.teams.cta">Discuss your project</span><svg class="icon" aria-hidden="true"><use href="#icon-up-right"></use></svg></a>
         </div>
         <img class="team-art" src="assets/img/team.svg" width="520" height="402" loading="lazy" alt="">
       </div>
     </section>
 
     <section class="wrap split faq">
-      <div><p class="label" data-i18n="home.faq.label">FAQ</p><h2 data-i18n="home.faq.heading">Workspaces and subscriptions</h2></div>
+      <div><p class="label" data-i18n="home.faq.label">FAQ</p><h2 data-i18n="home.faq.heading">Services and delivery</h2></div>
       <div>
-        <details><summary><span data-i18n="home.faq.editor.question">Can we keep our current editors?</span></summary><p data-i18n="home.faq.editor.answer">Yes. For local work, keep your editor. For a Linux VM, use an editor with SSH support or connect from a terminal.</p></details>
-        <details><summary><span data-i18n="home.faq.subscription.question">Does the monthly price include Claude and a proxy?</span></summary><p data-i18n="home.faq.subscription.answer">Yes. Each available bundle covers the workspace, one Claude Team Premium seat and a managed proxy. The workspace-only option is out of stock. Subscriptions are subject to provider eligibility and regional restrictions.</p></details>
-        <details><summary><span data-i18n="home.faq.code.question">Where is our code stored?</span></summary><p data-i18n="home.faq.code.answer">Your working copy lives on your computer or on your VM or Mac in Singapore. Your repository and AI tool settings determine where code syncs and what AI services receive.</p></details>
-        <details><summary><span data-i18n="home.faq.mix.question">Can we combine workspace types in one quote?</span></summary><p data-i18n="home.faq.mix.answer">Yes. Enter the number of local setups, VMs and dedicated Macs on the pricing page to see the monthly total and request a team quote.</p></details>
+        <details><summary><span data-i18n="home.faq.services.question">Can we start with just one service?</span></summary><p data-i18n="home.faq.services.answer">Yes. You can request AI SaaS, online workspaces or cloud services individually, or select several for the same project.</p></details>
+        <details><summary><span data-i18n="home.faq.editor.question">Do we need a new editor to work remotely?</span></summary><p data-i18n="home.faq.editor.answer">You can use an editor with remote SSH support or connect through a terminal. We check the tools and versions you need before setup.</p></details>
+        <details><summary><span data-i18n="home.faq.data.question">Where will our code and data be stored?</span></summary><p data-i18n="home.faq.data.answer">Your working copy stays in the remote workspace. Before setup, we agree on the hosting region, access rights, backups and the data that AI tasks can read and return.</p></details>
+        <details><summary><span data-i18n="home.faq.cost.question">How do you price a project?</span></summary><p data-i18n="home.faq.cost.answer">We base quotes on AI task volume, workspace count, cloud resources and support needs. Share your use case and expected scale for an itemized quote and billing terms.</p></details>
       </div>
     </section>
   </main>
