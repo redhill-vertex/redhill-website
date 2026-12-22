@@ -18,7 +18,7 @@ python -m http.server 8080 --bind 127.0.0.1
 
 - 修改引号内的纯文本，保留键名和 `{services}`、`{email}` 等占位符。共用文案改一处，引用它的页面都会更新。
 - 保存后刷新页面即可预览。服务 ID 和收件邮箱在 [assets/js/config.js](assets/js/config.js)。
-- HTML 保留一份英文正文，供脚本加载前和禁用 JavaScript 时使用。GitHub Pages 发布前自动从文案文件同步。要在本地同步，运行 `node scripts/sync-copy.mjs`。加上 `--check` 可只检查中英文、占位符和静态正文，无需安装依赖。
+- HTML 保留一份英文正文，供脚本加载前和禁用 JavaScript 时使用。两个发布流程都会在发布前从文案文件同步。要在本地同步，运行 `node scripts/sync-copy.mjs`。加上 `--check` 可只检查中英文、占位符和静态正文，无需安装依赖。
 
 ## 页面与维护
 
@@ -47,5 +47,20 @@ python -m http.server 8080 --bind 127.0.0.1
 - 用 `pricing.html?lang=zh&service=ai&service=cloud` 验证多选、修改服务、切换语言和生成邮件草稿。询价链接只保留语言、服务 ID 和咨询主题。姓名、邮箱和留言由访客选择复制或在邮件客户端中发送。本站没有收款、自动发信或订单后台。
 
 ## 部署
+
+### Cloudflare Workers Static Assets
+
+Worker 名称为 `redhill-website`，生产分支为 `main`，根目录为仓库根目录。
+
+| 设置 | 命令 |
+| --- | --- |
+| Build command | `node scripts/build.mjs` |
+| Deploy command | `npx wrangler deploy` |
+
+构建脚本先同步 HTML 英文正文，再重新生成 `dist/`，只复制根目录 HTML、`assets/` 和 `robots.txt`，无需编译或安装前端依赖。`wrangler.jsonc` 保留原有的 `.html` 地址，使用 `404.html` 处理缺失页面。脚本生成的 `dist/_redirects` 将 `/` 内部映射到 `/index.html`。
+
+本地运行 `node scripts/build.mjs` 后，用 `npx wrangler dev` 检查首页、带查询参数的询价页和不存在的路径。域名绑定在 Cloudflare 控制台管理。
+
+### GitHub Pages
 
 保留现有 GitHub Pages 工作流 `.github/workflows/deploy-pages.yml`。推送到 `main` 或手动运行工作流时，它只发布仓库根目录的 HTML、`assets/` 和 `robots.txt`。资源及站内页面使用相对路径，兼容仓库子路径。
