@@ -57,7 +57,7 @@ Worker 名称为 `redhill-website`，生产分支为 `main`，根目录为仓库
 | Build command | `node scripts/build.mjs` |
 | Deploy command | `npx wrangler deploy` |
 
-构建脚本先同步 HTML 英文正文，再重新生成 `dist/`，只复制根目录 HTML、`assets/` 和 `robots.txt`，无需编译或安装前端依赖。`wrangler.jsonc` 保留原有的 `.html` 地址，使用 `404.html` 处理缺失页面。脚本生成的 `dist/_redirects` 将 `/` 内部映射到 `/index.html`。
+构建脚本先同步 HTML 英文正文，再重新生成 `dist/`，只复制根目录 HTML、`assets/` 和 `robots.txt`。仅在构建产物中将站内链接和表单目标改为 `/`、`/pricing` 等无后缀路径。Cloudflare 通过 `auto-trailing-slash` 自动将旧的 `.html` 地址重定向到对应页面，缺失页面使用 `404.html`。
 
 本地运行 `node scripts/build.mjs` 后，用 `npx wrangler dev` 检查首页、带查询参数的询价页和不存在的路径。域名绑定在 Cloudflare 控制台管理。
 

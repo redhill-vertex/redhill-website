@@ -246,8 +246,8 @@
     $$("[data-email]").forEach(el => { el.href = "mailto:" + email; el.textContent = email; });
     // Keep the selected language across pages even if local storage is disabled.
     if (lang === "zh" || query.has("lang")) {
-      $$('a[href*=".html"]').forEach(a => {
-        if (a.protocol !== "mailto:") {
+      $$("a[href]").forEach(a => {
+        if (a.origin === location.origin && !a.getAttribute("href").startsWith("#")) {
           const url = new URL(a.href);
           url.searchParams.set("lang", zh ? "zh" : "en");
           a.href = url.href;
